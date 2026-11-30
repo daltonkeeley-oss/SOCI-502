@@ -1,5 +1,5 @@
 ---
-title: "SOCI 503 Milestone 2: CLeaning and Exploratory Data Analysis"
+title: "SOCI 502 Milestone 2: CLeaning and Exploratory Data Analysis"
 name: Keeley Dalton
 date: today 
 format: pdf
