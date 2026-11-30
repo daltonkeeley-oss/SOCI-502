@@ -4,7 +4,7 @@
 .Ruserdata
 .DS_Store
 SOCI-502.Rproj
-
+_extensions
 /.quarto/
 **/*.quarto_ipynb
 .quarto/
