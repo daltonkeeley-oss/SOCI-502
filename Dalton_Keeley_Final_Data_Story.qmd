@@ -15,13 +15,23 @@ Victoria’s response
 
 Pandora Avenue is home to The Harbour, Victoria’s supervised drug consumption site. The site opened in the summer of 2018 before expanding to include North America’s first indoor inhalation site of its size in December 2023 (City of Victoria, 2025; Island Health, 2018; Island Health, 2023) The Harbour is run by Island Health, the B.C. Health Authority’s Vancouver Island sector, in combination with SOLID Outreach, a peer-run harm reduction organization. The facility was opened under a federal exemption that permits the use of illicit substances on site, an exemption set to expire in June 2027 (Blandy, 2026). Since opening, a Victoria city Councillor has made multiple attempts to shut The Harbour down, claiming it has negative effects on the residents and businesses of Victoria (Blandy, 2026). And yet, to date, there have been zero deaths at The Harbour since its opening (Cassie Van Camp, personal communication, October 28, 2026).Rates of unhousedness (being without a house and living on the streets, in a shelter etc.), substance use, mental health disorders and the cooccurrence of these factors hits front page news and coffee shop conversations alike every week in Greater Victoria. Pandora Avenue has been deemed by many as an unsafe place to walk, live or own a business. Now, more than ever, research is paramount to better understanding services like The Harbour. 
 
-Beginning in May 2025, Dr. Michael Ma of the University of Victoria and his co-investigator, Dr. Dean Slonowsky of the University of Vancouver Island, have been studying The Harbour with the help of undergraduate and graduate research assistants, myself being one of them. Since then, I have been able to gain invaluable hands-on research experience and have access to the data for my own learning. The survey data I have chosen to analyze for my data story 
+Beginning in May 2025, Dr. Michael Ma of the University of Victoria and his co-investigator, Dr. Dean Slonowsky of the University of Vancouver Island, have been studying The Harbour with the help of undergraduate and graduate research assistants, myself being one of them. Since then, I have been able to gain invaluable hands-on research experience and have access to the data for my own learning. The data I have chosen to analyze for my data story comes from a survey our team conducted of 212 users of The Harbour this past spring over the course of two days. The data included various single-answer, multiselect and write-in questions. 
+
+# Research Question
+How is the time members spend at The Harbour associated with participation in non-consumption activities, and does this association vary with travel time to the site? 
+
+# Data Acquisition and Cleaning 
+```{r}
+
+```
+
+
 
 
  
  
  
-References 
+# References 
 https://news.gov.bc.ca/releases/2026PSSG0011-000138
 https://health-infobase.canada.ca/substance-related-harms/opioids-stimulants 
 Daly, P., de Villa, E., Drouin, M., Lysyshyn, M., & Tockman, J. (2025). Harm reduction, treatment, and prevention—essential pillars to Canada’s response to the drug poisoning crisis. Canadian Journal of Public Health, 116(4), 554-557. doi:https://doi.org/10.17269/s41997-025-01029-1 

@@ -1,5 +1,5 @@
 ---
-title: "SOCI 503 Milestone 2: CLeaning and Exploratory Data Analysis"
+title: "SOCI 502 Milestone 2: CLeaning and Exploratory Data Analysis"
 name: Keeley Dalton
 date: today 
 format: pdf
@@ -12,7 +12,7 @@ This script includes my data cleaning, which is repetitive from Week 8 Practice,
 ## Loading Packages and Setting Up
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-knitr::opts_knit$set(root.dir = "/Users/KeeleyDalton/SOCI-502/SOCI-502")
+knitr::opts_knit$set(root.dir = "https://github.com/daltonkeeley-oss/SOCI-502")
 ```
 
 ```{r}
@@ -842,7 +842,6 @@ These are being considered unique because they're the only respondents who were 
 ```{r}
 unique(harbourdatafinalized$Sex)
 ```
-
 
 These all show that each defined value in these categories is used. 
 
