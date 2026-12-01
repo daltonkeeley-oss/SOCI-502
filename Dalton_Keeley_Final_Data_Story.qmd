@@ -22,7 +22,7 @@ How is the time members spend at The Harbour associated with participation in no
 
 # Data Acquisition and Cleaning 
 ```{r}
-
+source("https://github.com/daltonkeeley-oss/SOCI-502/blob/96e0e744a735228bee276269f2de3bcb0e56c991/Dalton_Keeley_Harbour_Acquisition_Cleaning.qmd")
 ```
 
 

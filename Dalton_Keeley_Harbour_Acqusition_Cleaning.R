@@ -1,10 +1,3 @@
----
-title: "01_Acquisition_Cleaning"
-name: Keeley Dalton 
-date: today
-format: html
----
-
 # Acquiring and Cleaning my Harbour Survey Data
 
 ## Retrieving the Data
@@ -17,26 +10,26 @@ knitr::opts_knit$set(root.dir = "https://github.com/daltonkeeley-oss/SOCI-502")
 
 ```{r}
 suppressPackageStartupMessages({
-# install.packages("readxl")
-# install.packages("arrow")
-# install.packages("mice")
-# install.packages("modelsummary")
-# install.packages("naniar")
-# install.packages("ComplexUpset")
-# install.packages("Patchwork")
-library(readxl)
-library(dplyr)
-library(purrr)
-library(arrow)
-library(janitor)
-library(lubridate)
-library(mice)
-library(modelsummary)
-library(naniar)
-library(tidyverse)
-library(tinytable)
-library(ComplexUpset)
-library(patchwork)
+  # install.packages("readxl")
+  # install.packages("arrow")
+  # install.packages("mice")
+  # install.packages("modelsummary")
+  # install.packages("naniar")
+  # install.packages("ComplexUpset")
+  # install.packages("Patchwork")
+  library(readxl)
+  library(dplyr)
+  library(purrr)
+  library(arrow)
+  library(janitor)
+  library(lubridate)
+  library(mice)
+  library(modelsummary)
+  library(naniar)
+  library(tidyverse)
+  library(tinytable)
+  library(ComplexUpset)
+  library(patchwork)
 })
 ```
 
@@ -227,7 +220,7 @@ dims[["temp3"]]
 nrow(harbourtemp3)
 ncol(harbourtemp3)
 ```
- 
+
 ```{r}
 harbourtemp4 <- merge(harbourtemp3, harbour_data_motivations, by = "PARTICIPANT", all = TRUE)
 dims[["temp4"]] <- dim(harbourtemp4)
@@ -402,27 +395,27 @@ new_names <- c(
   "Unhoused", "Sleep_Last_Night", "Outside", "Housed_Vic", "Num_Housed_Vic",
   "Denied", "Low_Barrier", "Use_SC", "Freq_Harbour", "Time_Of_Day_Harbour",
   "Time_At_Harbour", "Visit_Harbour_With", "Blank_18", "Time_To_Harbour",
-
+  
   # Use history / overdose / treatment (20-39)
   "Injected", "Months_Injected", "Inhale", "Inhaled_Last_Month", "Inhaled_Today",
   "Num_Inhale", "Months_Inhaled", "Smoke_Same", "Harbour_Changed",
   "Supplies_Harbour", "Duration_Drugs", "Overdosed", "Num_OD_Exp", "Narcan",
   "Num_Narcan", "Treatment", "Treatment_Unable", "Harbour_Helped", "Improve",
   "Drug_Check",
-
+  
   # Gender (40-46)
   "Trans_Woman", "Trans_Man", "Two_Spirit", "Non_Binary", "Cis_Woman",
   "Cis_Man", "Other_Gender",
-
+  
   # Race / ethnicity (47-53)
   "Race_Black", "Race_Asian_PI", "Race_White", "Race_Hispanic_Latinx",
   "Race_Indigenous", "Race_Other", "Race_Prefer_Not",
-
+  
   # Transportation (54-61)
   "Transport_Walking", "Transport_Transit", "Transport_Bicycle",
   "Transport_EScooter_EBike", "Transport_Vehicle", "Transport_Rideshare_Taxi",
   "Transport_Other", "Blank_9",
-
+  
   # Motivations for visiting (62-80)
   "Motiv_Inject", "Motiv_Smoke_Inhale", "Motiv_Get_Substances",
   "Motiv_Drug_Check", "Motiv_See_Friends", "Motiv_See_Staff",
@@ -430,29 +423,29 @@ new_names <- c(
   "Motiv_Privacy", "Motiv_Warmth_Shelter", "Motiv_Charge_Phone",
   "Motiv_Bathroom", "Motiv_Counselling", "Motiv_Access_Dealer",
   "Motiv_Street_Nurse", "Motiv_Have_Access", "Motiv_Other", "Blank_20",
-
+  
   # Drugs injected (81-91)
   "Inj_Fentanyl", "Inj_Crystal_Meth", "Inj_Crack", "Inj_Benzos",
   "Inj_Hydromorphone", "Inj_Heroin", "Inj_Methadone", "Inj_Oxy",
   "Inj_Prescription_Opioids", "Inj_Amphetamines", "Blank_12",
-
+  
   # Drugs inhaled, past 7 days (92-104)
   "Inh_Fentanyl", "Inh_Crystal_Meth", "Inh_Crack", "Inh_Benzos",
   "Inh_Hydromorphone", "Inh_Heroin", "Inh_Methadone", "Inh_Oxy",
   "Inh_Prescription_Opioids", "Inh_Amphetamines", "Inh_Mixed", "Inh_Other",
   "Inh_Prefer_Not",
-
+  
   # Drugs used, lifetime (105-118)
   "Life_Fentanyl", "Life_Crystal_Meth", "Life_Cocaine", "Life_Benzos",
   "Life_Hydromorphone", "Life_Heroin", "Life_Methadone", "Life_Oxy",
   "Life_Prescription_Opioids", "Life_Amphetamines", "Life_Cannabis",
   "Life_Sleeping_Pills", "Life_Non_Bev_Alcohol", "Life_Other",
-
+  
   # How the harbour helped (119-125)
   "Helped_Overdose_Less", "Helped_Avoid_Unsafe_Smoking",
   "Helped_Replace_Injecting", "Helped_Access_Healthcare", "Helped_Safer_Use",
   "Helped_No_Change", "Helped_Other",
-
+  
   # What would improve it (126-134)
   "Improve_Staff", "Improve_Bathrooms", "Improve_Drug_Testing",
   "Improve_Smoking_Facilities", "Improve_Hours", "Improve_Privacy",
