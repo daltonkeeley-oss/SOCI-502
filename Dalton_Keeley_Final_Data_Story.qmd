@@ -22,9 +22,15 @@ How is the time members spend at The Harbour associated with participation in no
 
 # Data Acquisition and Cleaning 
 ```{r}
-source("https://github.com/daltonkeeley-oss/SOCI-502/blob/96e0e744a735228bee276269f2de3bcb0e56c991/Dalton_Keeley_Harbour_Acquisition_Cleaning.qmd")
+source("https://raw.githubusercontent.com/daltonkeeley-oss/SOCI-502/6c8e9d32d5e21889183deabc1a8854b59bb287fe/Dalton_Keeley_Harbour_Acqusition_Cleaning.R")
 ```
+- Add explanations about cleaning choices. 
+- Link to some of EDA because it has some more cleaning and properly populates the environment. 
 
+# Analysis 
+
+- Graphs (who are in the data/demographics of respondents, how long are they travelling and what for)
+- Graph for 
 
 
 

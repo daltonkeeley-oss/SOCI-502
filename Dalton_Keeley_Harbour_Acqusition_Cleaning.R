@@ -5,9 +5,11 @@
 # Loading Packages and Setting Up
 
 
-knitr::opts_chunk$set(echo = TRUE)
-knitr::opts_knit$set(root.dir = "https://github.com/daltonkeeley-oss/SOCI-502")
-
+# Download the Excel file from GitHub, then read every sheet from the temp copy
+xlsx_url  <- "https://raw.githubusercontent.com/daltonkeeley-oss/SOCI-502/main/Data/SUS_Harbour_DATA_TEMPLATE.xlsx"
+xlsx_path <- tempfile(fileext = ".xlsx")
+download.file(xlsx_url, destfile = xlsx_path, mode = "wb")
+stopifnot("Download failed: file is too small" = file.size(xlsx_path) > 1000)
 
 
 suppressPackageStartupMessages({
