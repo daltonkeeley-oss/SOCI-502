@@ -1,14 +1,15 @@
 # Acquiring and Cleaning my Harbour Survey Data
 
-## Retrieving the Data
+# Retrieving the Data
 
-### Loading Packages and Setting Up
-```{r setup, include=FALSE}
+# Loading Packages and Setting Up
+
+
 knitr::opts_chunk$set(echo = TRUE)
 knitr::opts_knit$set(root.dir = "https://github.com/daltonkeeley-oss/SOCI-502")
-```
 
-```{r}
+
+
 suppressPackageStartupMessages({
   # install.packages("readxl")
   # install.packages("arrow")
@@ -31,78 +32,72 @@ suppressPackageStartupMessages({
   library(ComplexUpset)
   library(patchwork)
 })
-```
 
-### Reading In the Excel File 
-In order to read this data into R Studio, it is first necessary to read in each sheet from the excel file where the data was originally entered following collection. To do this, each sheet containing one question's responses have to be loaded in individually. Therefore, the following ten lines of code show this. The "dims" lines show the total row and column counts for each sheet.
 
-```{r}
+# Reading In the Excel File 
+# In order to read this data into R Studio, it is first necessary to read in each sheet from the excel file where the data was originally entered following collection. To do this, each sheet containing one question's responses have to be loaded in individually. Therefore, the following ten lines of code show this. The "dims" lines show the total row and column counts for each sheet.
+
+
 dims <- list()
-```
 
-```{r}
+
 harbour_data_basic <- read_excel("SUS_Harbour_DATA_TEMPLATE.xlsx", sheet = "Data (basic)")
 dims[["1_basic"]] <- dim(harbour_data_basic)
 dims[["1_basic"]] 
-```
 
-```{r}
+
 harbour_data_gender <- read_excel("SUS_Harbour_DATA_TEMPLATE.xlsx", sheet = "Q3 Data")
 dims[["2_gender"]] <- dim(harbour_data_gender)
 dims[["2_gender"]]
-```
 
-```{r}
+
 harbour_data_race <- read_excel("SUS_Harbour_DATA_TEMPLATE.xlsx", sheet = "Q4 Data")
 dims[["3_race"]] <- dim(harbour_data_race)
 dims[["3_race"]]
-```
 
-```{r}
+
 harbour_data_motivations <- read_excel("SUS_Harbour_DATA_TEMPLATE.xlsx", sheet = "Q19 Data")
 dims[["4_motivations"]] <- dim(harbour_data_motivations)
 dims[["4_motivations"]]
-```
 
-```{r}
+
+
 harbour_data_transportation <- read_excel("SUS_Harbour_DATA_TEMPLATE.xlsx", sheet = "Q21 Data")
 dims[["5_transportation"]] <- dim(harbour_data_transportation)
 dims[["5_transportation"]]
-```
 
-```{r}
+
+
 harbour_data_drugsinjected <- read_excel("SUS_Harbour_DATA_TEMPLATE.xlsx", sheet = "Q22b Data")
 dims[["6_drugsinjected"]] <- dim(harbour_data_drugsinjected)
 dims[["6_drugsinjected"]]
-```
 
-```{r}
+
+
 harbour_data_inhaled7days <- read_excel("SUS_Harbour_DATA_TEMPLATE.xlsx", sheet = "Q29 Data")
 dims[["7_inhaled7days"]] <- dim(harbour_data_inhaled7days)
 dims[["7_inhaled7days"]]
-```
 
-```{r}
+
+
 harbour_data_druglifetime <- read_excel("SUS_Harbour_DATA_TEMPLATE.xlsx", sheet = "Q35 Data")
 dims[["8_druglifetime"]] <- dim(harbour_data_druglifetime)
 dims[["8_druglifetime"]]
-```
 
-```{r}
+
 harbour_data_harbourhelped <- read_excel("SUS_Harbour_DATA_TEMPLATE.xlsx", sheet = "Q54 Data")
 dims[["9_harbourhelped"]] <- dim(harbour_data_harbourhelped)
 dims[["9_harbourhelped"]]
-```
 
-```{r}
+
 harbour_data_improve <- read_excel("SUS_Harbour_DATA_TEMPLATE.xlsx", sheet = "Q56 Data")
 dims[["10_improve"]] <- dim(harbour_data_improve)
 dims[["10_improve"]]
-```
 
-The following chunk will make sure that all sheets have the same number of rows (212 participants), and will give an error message if not. It uses a loop to rename the sheets and label them. I did not write this myself, but I understand it! I will get there, I am determined! The first section is creating a list of each sheet from all the ten different data files and giving them a basic name. The second chunk is a loop that runs through all ten sheets and pulls every name (except for Participant, because it's merging on that). The "unlist" makes them all into one bigger vector with all the names. Then, the unique pulls out duplicated names and dup_names is telling R to list any it finds. The third chunk creates a function that targets only duplicated names and gives them the label assigned in the sheets chunk. So, if there are two "Other" columns, this makes them into "Other_Race" and "Other_Gender." The last chunk is then applying this function to each sheet/dataset. 
 
-```{r}
+# The following chunk will make sure that all sheets have the same number of rows (212 participants), and will give an error message if not. It uses a loop to rename the sheets and label them. I did not write this myself, but I understand it! I will get there, I am determined! The first section is creating a list of each sheet from all the ten different data files and giving them a basic name. The second chunk is a loop that runs through all ten sheets and pulls every name (except for Participant, because it's merging on that). The "unlist" makes them all into one bigger vector with all the names. Then, the unique pulls out duplicated names and dup_names is telling R to list any it finds. The third chunk creates a function that targets only duplicated names and gives them the label assigned in the sheets chunk. So, if there are two "Other" columns, this makes them into "Other_Race" and "Other_Gender." The last chunk is then applying this function to each sheet/dataset. 
+
+
 # Creating sheets of each section
 sheets <- list(
   basic = harbour_data_basic, gender = harbour_data_gender,
@@ -138,11 +133,11 @@ harbour_data_inhaled7days   <- make_unique(harbour_data_inhaled7days, "inhaled7d
 harbour_data_druglifetime   <- make_unique(harbour_data_druglifetime, "druglifetime")
 harbour_data_harbourhelped  <- make_unique(harbour_data_harbourhelped, "harbourhelped")
 harbour_data_improve        <- make_unique(harbour_data_improve, "improve")
-```
 
-Again, this is another test to ensure that each column has the same number of rows and stops and errors if not. It's using a loop to go through all datasets, rather than doing this individually for each of the 10. It returns the row and column count for each one. Then, the second chunk removes duplicates (assuming each sheet has 212 rows as planned), and then the ! = 1 asks if something is not equal to 1. Basically, if the row count is all 212, there will be one unique row value, thus a length of 1. If they are unequal, the value will not equal 1 and will trigger the error in the curly bracket that stops the script and lists the count of each sheet. 
 
-```{r}
+# Again, this is another test to ensure that each column has the same number of rows and stops and errors if not. It's using a loop to go through all datasets, rather than doing this individually for each of the 10. It returns the row and column count for each one. Then, the second chunk removes duplicates (assuming each sheet has 212 rows as planned), and then the ! = 1 asks if something is not equal to 1. Basically, if the row count is all 212, there will be one unique row value, thus a length of 1. If they are unequal, the value will not equal 1 and will trigger the error in the curly bracket that stops the script and lists the count of each sheet. 
+
+
 # Loop that returns the colum and row count for each sheet
 dims <- lapply(sheets, dim)
 row_counts <- sapply(dims, function(d) d[1])
@@ -152,184 +147,183 @@ if (length(unique(row_counts)) != 1) {
   stop("Row counts differ: ",
        paste(names(row_counts), row_counts, sep = "=", collapse = ", "))
 }
-```
 
-Now, I'm calling up the basic file to check that it read in correctly. 
+# Now, I'm calling up the basic file to check that it read in correctly. 
 
-```{r}
+
 head(harbour_data_basic)
-```
 
-This looks good. I can now combine the two using the merge function. I call it temp1 as I will end up with multiple "temp" files before I merge them all together. I'm going to use the same dim test process to make sure they all have the same 212 participants (rows) included. I am not using a loop here because I want to make sure I'm understanding each step clearly. 
 
-```{r}
+# This looks good. I can now combine the two using the merge function. I call it temp1 as I will end up with multiple "temp" files before I merge them all together. I'm going to use the same dim test process to make sure they all have the same 212 participants (rows) included. I am not using a loop here because I want to make sure I'm understanding each step clearly. 
+
+
 harbourtemp1 = merge(harbour_data_basic, harbour_data_gender, by = "PARTICIPANT", all = TRUE)
 dims[["temp1"]] <- dim(harbourtemp1)
 dims[["temp1"]]
-```
 
-Let's see how it looks. 
 
-```{r}
+# Let's see how it looks. 
+
+
 head(harbourtemp1)
-```
 
-This looks correct. So, now I'm going to merge the rest, checking the count each time. 
 
-```{r}
+# This looks correct. So, now I'm going to merge the rest, checking the count each time. 
+
+
 harbourtemp2 = merge(harbourtemp1, harbour_data_race, by = "PARTICIPANT", all = TRUE)
 dims[["temp2"]] <- dim(harbourtemp2)
 dims[["temp2"]]
-```
 
-Let's check whether the all have the same number of rows. 
 
-```{r}
+# Let's check whether the all have the same number of rows. 
+
+
 nrow(harbour_data_basic)
 nrow(harbour_data_gender)
 nrow(harbourtemp1)
-```
 
-When I was reading this in the first time (this is future me), I had an error here with different row counts. So, I deduced that it must be a merging error. So, I ran this next chunk to see what columns it was merging on. 
 
-```{r}
+# When I was reading this in the first time (this is future me), I had an error here with different row counts. So, I deduced that it must be a merging error. So, I ran this next chunk to see what columns it was merging on. 
+
+
 intersect(names(harbourtemp1), names(harbour_data_race))
-```
 
-It read "Other" and "Participant" so I knew that it was merging on Other too, which is why I'm getting weird row selections. This next chunk specifies to R that I want it only to merge on PARTICIPANT, and then checks the number of rows. 
 
-```{r}
+# It read "Other" and "Participant" so I knew that it was merging on Other too, which is why I'm getting weird row selections. This next chunk specifies to R that I want it only to merge on PARTICIPANT, and then checks the number of rows. 
+
+
 harbourtemp2 <- merge(harbourtemp1, harbour_data_race, by = "PARTICIPANT", all = TRUE)
 dims[["temp2"]] <- dim(harbourtemp2)
 dims[["temp2"]]
 nrow(harbourtemp2)
-```
 
-Ok, now this is the right number of rows. Let's call it up once more to make sure it looks right. 
 
-```{r}
+# Ok, now this is the right number of rows. Let's call it up once more to make sure it looks right. 
+
+
 head(harbourtemp2)
-```
 
-Okay, now carrying on. I'm going to merge each one with a dim check. 
 
-```{r}
+# Okay, now carrying on. I'm going to merge each one with a dim check. 
+
+
 harbourtemp3 = merge(harbourtemp2, harbour_data_transportation, by = "PARTICIPANT", all = TRUE)
 dims[["temp3"]] <- dim(harbourtemp3)
 dims[["temp3"]] 
 nrow(harbourtemp3)
 ncol(harbourtemp3)
-```
 
-```{r}
+
+
 harbourtemp4 <- merge(harbourtemp3, harbour_data_motivations, by = "PARTICIPANT", all = TRUE)
 dims[["temp4"]] <- dim(harbourtemp4)
 dims[["temp4"]]
 nrow(harbourtemp4)
 ncol(harbourtemp4)
-```
 
-Carrying on...
 
-```{r}
+# Carrying on...
+
+
 harbourtemp5 = merge(harbourtemp4, harbour_data_drugsinjected, by = "PARTICIPANT", all = TRUE)
 dims[["temp5"]] <- dim(harbourtemp5)
 dims[["temp5"]]
 nrow(harbourtemp5)
 ncol(harbourtemp5)
-```
 
-```{r}
+
+
 harbourtemp6 = merge(harbourtemp5, harbour_data_inhaled7days, by = "PARTICIPANT", all = TRUE)
 dims[["temp6"]] <- dim(harbourtemp6)
 dims[["temp6"]]
 nrow(harbourtemp6)
 ncol(harbourtemp6)
-```
 
-```{r}
+
+
 harbourtemp7 = merge(harbourtemp6, harbour_data_druglifetime, by = "PARTICIPANT", all = TRUE)
 dims[["temp7"]] <- dim(harbourtemp7)
 dims[["temp7"]]
 nrow(harbourtemp7)
 ncol(harbourtemp7)
-```
 
-```{r}
+
+
 harbourtemp8 = merge(harbourtemp7, harbour_data_harbourhelped, by = "PARTICIPANT", all = TRUE)
 dims[["temp8"]] <- dim(harbourtemp8)
 dims[["temp8"]]
 nrow(harbourtemp8)
 ncol(harbourtemp8)
-```
 
-```{r}
+
+
 harbourtemp9 = merge(harbourtemp8, harbour_data_improve, by = "PARTICIPANT", all = TRUE)
 dims[["temp9"]] <- dim(harbourtemp9)
 dims[["temp9"]]
 nrow(harbourtemp9)
 ncol(harbourtemp9)
-```
 
-This, as above, is the same loop function to check whether the row counts are the same.
 
-```{r}
+# This, as above, is the same loop function to check whether the row counts are the same.
+
+
 row_counts <- sapply(dims, function(d) d[1])
 row_counts  
 
 stopifnot("Row counts don't match across sheets" = length(unique(row_counts)) == 1)
-```
 
-Now, let's rename it to not be the random temp title. 
 
-```{r}
+# Now, let's rename it to not be the random temp title. 
+
+
 harbourdatafinalmerged <- harbourtemp9
-```
 
-Now, I'm checking the final data file. 
 
-```{r}
+# Now, I'm checking the final data file. 
+
+
 head(harbourdatafinalmerged)
-```
 
-It needs to be made into a data frame. 
 
-```{r}
+# It needs to be made into a data frame. 
+
+
 my_df <- as.data.frame(harbourdatafinalmerged)
-```
 
-Let's check it out. 
 
-```{r}
+# Let's check it out. 
+
+
 head(harbourdatafinalmerged)
-```
 
-This was merging the wrong way, not aligning participant columns. So, this next chunk is written to fix that. The reduce command is telling R to join using the PARTICIPANT column. 
 
-```{r}
+# This was merging the wrong way, not aligning participant columns. So, this next chunk is written to fix that. The reduce command is telling R to join using the PARTICIPANT column. 
+
+
 file_list <- list(harbour_data_basic, harbour_data_gender, harbour_data_race, harbour_data_transportation, harbour_data_motivations, harbour_data_drugsinjected, harbour_data_inhaled7days, harbour_data_druglifetime, harbour_data_harbourhelped, harbour_data_improve)
 
 # Join on the column Participant 
 merged_data <- file_list |>
   reduce(full_join, by = "PARTICIPANT")
-```
 
-```{r}
+
+
 merged_data
-```
 
-```{r}
+
+
 harbourdatafinalmerged1 <- merged_data
 harbourdatafinal <- harbourdatafinalmerged1
 rm(harbourdatafinalmerged1)
 
 harbourdatafinal
-```
 
-### Cleaning and Testing
-Here is the first of a few chunks of renaming.  
 
-```{r}
+# Cleaning and Testing
+# Here is the first of a few chunks of renaming.  
+
+
 harbourdatafinal |> rename(
   Have_injected_CrystalMeth = "Crystal Meth_drugsinjected",
   Have_injected_CrackCocaine = "Crack Cocaine_drugsinjected",
@@ -366,29 +360,29 @@ harbourdatafinal |> rename(
     "Other.y.y.y", "Other.x.x.x.x", "Other.x.x.x", 
     "Oxy..y", "Oxy..x", "...12", "Prefer not to answer.y", "Other.y.y.y.y"
   )))
-```
 
-This is the last dim check. 
 
-```{r}
+# This is the last dim check. 
+
+
 dims[["final"]] <- dim(harbourdatafinal)
 dims[["final"]]
-```
 
-This is another loop that prints the row counts for each of the sheets and stops if they don't match. 
 
-```{r}
+# This is another loop that prints the row counts for each of the sheets and stops if they don't match. 
+
+
 #| output: true
 row_counts <- sapply(dims, function(d) d[1])
 row_counts  
 
 # Testing to ensure the row counts match.
 stopifnot("Row counts don't match across sheets" = length(unique(row_counts)) == 1)
-```
 
-This big chunk renames the columns to all be more uniform. 
 
-```{r}
+# This big chunk renames the columns to all be more uniform. 
+
+
 new_names <- c(
   # Demographics / housing (1-19)
   "Participant", "Year_Of_Birth", "Sex", "Education", "Blank_5",
@@ -452,11 +446,11 @@ new_names <- c(
   "Improve_Checkin", "Improve_Treatment_Help", "Improve_Other"
 )
 
-```
 
-The following chunk tests that no columns got dropped and checks for duplicated names. I'm then renaming it and then dropping the blank columns. 
 
-```{r}
+# The following chunk tests that no columns got dropped and checks for duplicated names. I'm then renaming it and then dropping the blank columns. 
+
+
 # Another test that stops if columns were dropped and checks for duplicates 
 stopifnot(
   length(new_names) == ncol(harbourdatafinal),
@@ -467,10 +461,9 @@ names(harbourdatafinal) <- new_names
 
 harbourdatafinal <- harbourdatafinal |>
   select(-starts_with("Blank_"))
-```
 
-Here is the dataframe at this stage. 
 
-```{r}
+# Here is the dataframe at this stage. 
+
+
 harbourdatafinal
-```
