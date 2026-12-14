@@ -904,6 +904,12 @@ harbourdatafinalized_themes
 
 Now, harbourdatafinalized_themes is the data frame that will allow me to graph these relationships! Let's try. 
 
+```{r}
+saveRDS(harbourdatafinalized,        here("Data", "harbour_clean.rds"))
+saveRDS(harbourdatafinalized_themes, here("Data", "harbour_clean_themes.rds"))
+```
+
+
 ## Graphing 
 
 The first visualization is a simple bar chart to show the rates for the four motivation groupings of reasons to come to the site. 

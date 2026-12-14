@@ -5,11 +5,14 @@
 # Loading Packages and Setting Up
 
 
-# Download the Excel file from GitHub, then read every sheet from the temp copy
+# Download the Excel file from GitHub, then read every sheet from the temp copy.
 xlsx_url  <- "https://raw.githubusercontent.com/daltonkeeley-oss/SOCI-502/main/Data/SUS_Harbour_DATA_TEMPLATE.xlsx"
 xlsx_path <- tempfile(fileext = ".xlsx")
 download.file(xlsx_url, destfile = xlsx_path, mode = "wb")
-stopifnot("Download failed: file is too small" = file.size(xlsx_path) > 1000)
+
+# A real .xlsx file starts with the bytes "PK"; an HTML page doesn't
+stopifnot("Download failed: not an Excel file" =
+            identical(readBin(xlsx_path, "raw", 2), charToRaw("PK")))
 
 
 suppressPackageStartupMessages({
