@@ -14,7 +14,6 @@ This script includes my data cleaning, which is repetitive from Week 8 Practice,
 ```{r}
 suppressPackageStartupMessages({
 # install.packages("readxl")
-# install.packages("arrow")
 # install.packages("mice")
 # install.packages("modelsummary")
 # install.packages("naniar")
@@ -24,7 +23,6 @@ suppressPackageStartupMessages({
 library(readxl)
 library(dplyr)
 library(purrr)
-library(arrow)
 library(janitor)
 library(lubridate)
 library(mice)

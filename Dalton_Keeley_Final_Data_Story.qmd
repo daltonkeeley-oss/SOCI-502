@@ -20,6 +20,13 @@ Beginning in May 2025, Dr. Michael Ma of the University of Victoria and his co-i
 # Research Question
 How is the time members spend at The Harbour associated with participation in non-consumption activities, and does this association vary with travel time to the site? 
 
+```{r}
+print(getwd())
+source("https://raw.githubusercontent.com/daltonkeeley-oss/SOCI-502/6c8e9d32d5e21889183deabc1a8854b59bb287fe/Dalton_Keeley_Harbour_Acqusition_Cleaning.R")
+print(getwd())
+```
+
+
 # Data Acquisition and Cleaning 
 ```{r}
 source("https://raw.githubusercontent.com/daltonkeeley-oss/SOCI-502/6c8e9d32d5e21889183deabc1a8854b59bb287fe/Dalton_Keeley_Harbour_Acqusition_Cleaning.R")
