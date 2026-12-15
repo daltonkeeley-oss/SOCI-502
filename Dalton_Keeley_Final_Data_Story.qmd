@@ -8,27 +8,86 @@ format:
     cap-location: margin
 ---
 # Introduction
-The lives of substance users in downtown Victoria, British Columbia have never before been more public. A reporter came out of retirement to cover what “Life on Pandora” Avenue is like, Victoria’s hub for services accessed by substance users and unhoused folks. A local doctor has amassed over 165 thousand followers on Instagram for her organizing against the toxic drug crisis and how aggressively it continues to hit the city.  
 
-Between January 2016 and December 2025, there were a total of 56,631 opioid toxicity deaths reported (Government of Canada, 2026). In 2025, there were 1826 deaths in B.C. caused by unregulated drugs, and the Greater Victoria Area accounted for 7% of them (Public Safety and Solicitor General, 2026). These deaths were caused by the toxic drug supply, a crisis affecting all of Canada and most harshly, major urban centers like Vancouver and Victoria, B.C. The toxic drug crisis affects not only people who use drugs (PWUD) but housing, treatment and other social service providers, paramedics and other first responders, and hospitals (Daly et al., 2025). The City of Victoria has responded to the crisis by implementing drug checking services, drug alert apps and overdose prevention sites, among other services. 
-Victoria’s response  
+The lives of substance users in downtown Victoria, British Columbia have never 
+before been more public. A reporter came out of retirement to cover what 
+“Life on Pandora” Avenue is like, Victoria’s hub for services accessed by 
+substance users and unhoused folks. A local doctor has amassed over 165 thousand
+followers on Instagram for her organizing against the toxic drug crisis and how 
+aggressively it continues to hit the city.  
 
-Pandora Avenue is home to The Harbour, Victoria’s supervised drug consumption site. The site opened in the summer of 2018 before expanding to include North America’s first indoor inhalation site of its size in December 2023 (City of Victoria, 2025; Island Health, 2018; Island Health, 2023) The Harbour is run by Island Health, the B.C. Health Authority’s Vancouver Island sector, in combination with SOLID Outreach, a peer-run harm reduction organization. The facility was opened under a federal exemption that permits the use of illicit substances on site, an exemption set to expire in June 2027 (Blandy, 2026). Since opening, a Victoria city Councillor has made multiple attempts to shut The Harbour down, claiming it has negative effects on the residents and businesses of Victoria (Blandy, 2026). And yet, to date, there have been zero deaths at The Harbour since its opening (Cassie Van Camp, personal communication, October 28, 2026).Rates of unhousedness (being without a house and living on the streets, in a shelter etc.), substance use, mental health disorders and the cooccurrence of these factors hits front page news and coffee shop conversations alike every week in Greater Victoria. Pandora Avenue has been deemed by many as an unsafe place to walk, live or own a business. Now, more than ever, research is paramount to better understanding services like The Harbour. 
+In 2025, there were 1826 deaths in B.C. caused by unregulated drugs, and the 
+Greater Victoria Area accounted for 7% of them (Public Safety and Solicitor 
+General, 2026). These deaths were caused by the toxic drug supply, a crisis 
+affecting all of Canada and most harshly, major urban centers like Vancouver 
+and Victoria, B.C.  The City of Victoria has responded to the crisis by 
+implementing drug checking services, drug alert apps and overdose prevention 
+sites, among other services. 
 
-Beginning in May 2025, Dr. Michael Ma of the University of Victoria and his co-investigator, Dr. Dean Slonowsky of the University of Vancouver Island, have been studying The Harbour with the help of undergraduate and graduate research assistants, myself being one of them. Since then, I have been able to gain invaluable hands-on research experience and have access to the data for my own learning. The data I have chosen to analyze for my data story comes from a survey our team conducted of 212 users of The Harbour this past spring over the course of two days. The data included various single-answer, multiselect and write-in questions. 
+Pandora Avenue is home to The Harbour, Victoria’s supervised drug consumption 
+site. The site opened in the summer of 2018 before expanding to include North 
+America’s first indoor inhalation site of its size in December 2023 
+(City of Victoria, 2025; Island Health, 2018; Island Health, 2023). The Harbour 
+is run by Island Health of the B.C. Health Authority, in collaboration with 
+SOLID Outreach, a peer-run harm reduction organization. The facility was opened 
+under a federal exemption that permits the use of illicit substances on site, an
+exemption set to expire in June 2027 (Blandy, 2026). A Victoria city Councillor 
+has made multiple attempts to shut The Harbour down, claiming it has negative 
+effects on the residents and businesses of Victoria (Blandy, 2026). And yet, 
+to date, there have been zero deaths at The Harbour since its opening. Rates of 
+unhousedness, substance use and mental health disorders hits both local news 
+outlets and coffee shop conversations every week in Greater Victoria. 
+Pandora Avenue has been deemed by many as an unsafe place to walk, live or own 
+a business. Now, more than ever, research is paramount to better understanding 
+services like The Harbour. 
+
+# The Data 
+
+Beginning in May 2025, Dr. Michael Ma of the University of Victoria and his 
+co-investigator, Dr. Dean Slonowsky of the University of Vancouver Island, 
+have been studying The Harbour, and I have been lucky enough to be one of their 
+research assistants. The data I have chosen to analyze for my data story comes 
+from a survey our team conducted of 212 users of The Harbour this past spring 
+over the course of two days. The survey included various single-answer, 
+multiselect and write-in questions. As the project is reaching its final stages 
+and the academic paper will be written in 2027, various conclusions have been 
+made from our findings, all of which are academically and practically interesting. 
+After presenting to multiple community organizations, however, one of main
+takeaways from audience members has consistently been some version of the following 
+question: "This is all well and good, but why are we supporting illicit drug use?" 
+My response, time and time again, has been: "The Harbour is so much more than that." 
+I wanted to use this project as an opportunity to showcase the various reasons 
+people access the site and test my intuition and our qualitative
+interview findings and use our quantitative data to ask whether The Harbour is 
+indeed about more than drug use. 
 
 # Research Question
-How is the time members spend at The Harbour associated with participation in non-consumption activities, and does this association vary with travel time to the site? 
+How is the time members spend at The Harbour associated with participation 
+in non-consumption activities, and does this association vary with travel 
+time to the site? 
+
+# Workflow Setup
 
 ```{r}
 library(readxl)
+```
 
+## Accessing The File 
+
+Following the administration of the paper surveys, my colleagues and I inputted 
+the responses into an excel file. In hindsight, the formatting of the excel file 
+is not conducive to quantitative analysis of this kind. Therefore, each sheet of 
+the xlsx file had to be read in separately and various tests were ran to ensure 
+that the sheets were merging properly and all 212 participants were included. 
+The following code chunk accesses the excel file from Github [folder "Data"].
+```{r}
 url <- "https://raw.githubusercontent.com/daltonkeeley-oss/SOCI-502/main/Data/SUS_Harbour_DATA_TEMPLATE.xlsx"
 
 tmp <- tempfile(fileext = ".xlsx")
 download.file(url, tmp, mode = "wb")   # "wb" keeps the file from getting corrupted on Windows
 data <- read_excel(tmp)
 ```
+
 ```{r}
 library(readxl)
 harbour <- read_excel(xlsx_path)
