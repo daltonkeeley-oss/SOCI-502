@@ -65,7 +65,7 @@ time to the site?
 # Workflow Setup
 
 ```{r}
-library
+
 ```
 
 ## Accessing The File 
