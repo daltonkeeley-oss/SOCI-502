@@ -1,11 +1,7 @@
 ---
 title: "More Than a Safe Consumption Site: The Harbour as a Third Place"
 subtitle: "SOCI 502 The Final Data Story"
-format:
-  wordcount-html:
-    toc: true
-    fig-align: center
-    cap-location: margin
+format: pdf
 ---
 # Introduction
 
@@ -79,18 +75,15 @@ the responses into an excel file. In hindsight, the formatting of the excel file
 is not conducive to quantitative analysis of this kind. Therefore, each sheet of 
 the xlsx file had to be read in separately and various tests were ran to ensure 
 that the sheets were merging properly and all 212 participants were included. 
-The following code chunk accesses the excel file from Github [folder "Data"].
+The following code chunk accesses the excel file from Github [here](https://github.com/daltonkeeley-oss/SOCI-502/blob/main/Final%20Data%20Story/Dalton_Keeley_Harbour_Acquisition_Cleaning.R).
+
 ```{r}
+#| include: false
 source("Dalton_Keeley_Harbour_Acquisition_Cleaning.R")
 ```
 
 ```{r}
-getwd()
-list.files()
-```
-
-```{r}
-head(harbourdatafinalized)
+head(harbourdatafinalized_themes)
 ```
 
 # Data Acquisition and Cleaning 
