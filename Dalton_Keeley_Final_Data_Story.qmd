@@ -69,7 +69,7 @@ time to the site?
 # Workflow Setup
 
 ```{r}
-library(readxl)
+library
 ```
 
 ## Accessing The File 
@@ -85,12 +85,11 @@ source("Dalton_Keeley_Harbour_Acquisition_Cleaning.R")
 ```
 
 ```{r}
-library(readxl)
-harbour <- read_excel(xlsx_path)
+
 ```
 
 ```{r}
-head(harbour)
+head(harbourdatafinalized)
 ```
 
 # Data Acquisition and Cleaning 
