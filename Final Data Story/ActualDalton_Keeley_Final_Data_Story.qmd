@@ -2,6 +2,7 @@
 title: "More Than a Safe Consumption Site: The Harbour as a Third Place"
 subtitle: "SOCI 502 The Final Data Story"
 format: pdf
+bibliography: FDSbibliography.bib
 ---
 # Introduction
 
@@ -13,29 +14,23 @@ followers on Instagram for her organizing against the toxic drug crisis and how
 aggressively it continues to hit the city.  
 
 In 2025, there were 1826 deaths in B.C. caused by unregulated drugs, and the 
-Greater Victoria Area accounted for 7% of them (Public Safety and Solicitor 
-General, 2026). These deaths were caused by the toxic drug supply, a crisis 
-affecting all of Canada and most harshly, major urban centers like Vancouver 
-and Victoria, B.C.  The City of Victoria has responded to the crisis by 
-implementing drug checking services, drug alert apps and overdose prevention 
-sites, among other services. 
+Greater Victoria Area accounted for 7% of them (@bccoroners2026). These deaths 
+were caused by the toxic drug supply, a crisis affecting all of Canada and most 
+harshly, major urban centers like Vancouver and Victoria, B.C.
 
 Pandora Avenue is home to The Harbour, Victoria’s supervised drug consumption 
 site. The site opened in the summer of 2018 before expanding to include North 
 America’s first indoor inhalation site of its size in December 2023 
-(City of Victoria, 2025; Island Health, 2018; Island Health, 2023). The Harbour 
-is run by Island Health of the B.C. Health Authority, in collaboration with 
-SOLID Outreach, a peer-run harm reduction organization. The facility was opened 
-under a federal exemption that permits the use of illicit substances on site, an
-exemption set to expire in June 2027 (Blandy, 2026). A Victoria city Councillor 
-has made multiple attempts to shut The Harbour down, claiming it has negative 
-effects on the residents and businesses of Victoria (Blandy, 2026). And yet, 
-to date, there have been zero deaths at The Harbour since its opening. Rates of 
+(@victoria2025council; @islandhealth2018harbour; @islandhealth2023inhalation). 
+The Harbour is run by Island Health of the B.C. Health Authority, in collaboration 
+with SOLID Outreach, a peer-run harm reduction organization. The facility was 
+opened under a federal exemption that permits the use of illicit substances on 
+site, anexemption set to expire in June 2027 (@blandy2026councillor). Rates of 
 unhousedness, substance use and mental health disorders hits both local news 
-outlets and coffee shop conversations every week in Greater Victoria. 
-Pandora Avenue has been deemed by many as an unsafe place to walk, live or own 
-a business. Now, more than ever, research is paramount to better understanding 
-services like The Harbour. 
+outlets and coffeeshop conversations every week in Greater Victoria. Pandora 
+Avenue has been deemed by many as an unsafe place to walk, live or own a business.
+Now, more than ever, research is paramount to better understanding services like 
+The Harbour. 
 
 # The Data 
 
@@ -44,7 +39,7 @@ co-investigator, Dr. Dean Slonowsky of the University of Vancouver Island,
 have been studying The Harbour, and I have been lucky enough to be one of their 
 research assistants. The data I have chosen to analyze for my data story comes 
 from a survey our team conducted of 212 users of The Harbour this past spring 
-over the course of two days. The survey included various single-answer, 
+over the course of two days (@citeharbourdata). The survey included various single-answer, 
 multiselect and write-in questions. As the project is reaching its final stages 
 and the academic paper will be written in 2027, various conclusions have been 
 made from our findings, all of which are academically and practically interesting. 
@@ -62,6 +57,8 @@ How is the time members spend at The Harbour associated with participation
 in non-consumption activities, and does this association vary with travel 
 time to the site? 
 
+Prior to beginning this project, it was determined that the research question will be considered answered by comparing the time participants spend at the site between those who report one or more non-consumption related reasons for visiting the site and those who report only consumption related reasons. Medians and percentage distributions will be used to compare these groups, and then again using short, medium and long travel time groups. If those who report non-consumption related activities have a consistently higher median, this will be considered a positive association between non-consumption activities and time spent at the site. The same goes for travel time: if a difference between travel groups is notably larger or smaller in relationship to time spent for non-consumption related activities than consumption related ones, travel time will be shown to cause variation. In either case, if means are similar or the same, no association will be able to be interpreted. 
+
 # Workflow Setup
 
 ```{r}
@@ -75,21 +72,51 @@ the responses into an excel file. In hindsight, the formatting of the excel file
 is not conducive to quantitative analysis of this kind. Therefore, each sheet of 
 the xlsx file had to be read in separately and various tests were ran to ensure 
 that the sheets were merging properly and all 212 participants were included. 
-The following code chunk accesses the excel file from Github [here](https://github.com/daltonkeeley-oss/SOCI-502/blob/main/Final%20Data%20Story/Dalton_Keeley_Harbour_Acquisition_Cleaning.R).
+The following code chunk accesses the excel file from Github, reads the data in,
+cleans it, conducts some exploratory data analysis (EDA) and includes the data 
+frame's final form "harbourdatafinalized_themes: [here](https://github.com/daltonkeeley-oss/SOCI-502/blob/main/Final%20Data%20Story/Dalton_Keeley_Harbour_Acquisition_Cleaning.R).
 
 ```{r}
 #| include: false
 source("Dalton_Harbour_Acquisition_Cleaning.R")
 ```
 
+This short command will bring up the first six respondents to ensure that the
+data read in correctly. 
 ```{r}
 head(harbourdatafinalized_themes)
 ```
 
 # Data Acquisition and Cleaning 
 
-- Add explanations about cleaning choices. 
-- Link to some of EDA because it has some more cleaning and properly populates the environment. 
+The EDA process was included in the .R file above, 
+"Dalton_Harbour_Acquisition_Cleaning.R", because this data set was difficult to 
+clean and the EDA process led to the discovery of the need for further cleaning.
+The most important cleaning and testing decisions included: dim checks, duplicate 
+checks and handling non-responses. 
+
+The process began with a long series of reading in each excel sheet, which was 
+necessary based on the formatting of that document. Various dim checks, which 
+produce the row and column count for each sheet, were used throughout this process
+in order to ensure that the merging was not excluding any of the 212 respondents.
+During the reading in process, additional tests were run to check for duplicate 
+names in the data, which where then changed to be made distinguishable and to 
+indicate to R that they should not be excluded. The comments in the file provide
+further information about testing and cleaning throughout the reading in and 
+merging process. Once all the data was read in properly, multiple chunks of renaming
+code were used to make the columns more succinct. After big code chunks, row count
+tests were used to make sure that nothing had been lost. After beginning EDA, it 
+became clear that many of the columns were not needed for the current directive. 
+In order for the data frame to properly function, it was then necessary to turn 
+the categorical variables into factors so that R does not read them as numerical 
+variables. Throughout the process of reading in all ten sheets, merging them and 
+cleaning, a number of versions of the data frame were created and a section of 
+code is included to go through these, delete the unnecessary ones and rename the 
+ones worth keeping. The final step in cleaning and conducting EDA on The Harbour 
+data was to group the motivation variables into alike types. I chose to do this
+as it made analysis easier and improves readability. Before moving to analysis, 
+it is important to note that 
+
 
 # Analysis 
 
@@ -102,10 +129,3 @@ head(harbourdatafinalized_themes)
  
  
 # References 
-https://news.gov.bc.ca/releases/2026PSSG0011-000138
-https://health-infobase.canada.ca/substance-related-harms/opioids-stimulants 
-Daly, P., de Villa, E., Drouin, M., Lysyshyn, M., & Tockman, J. (2025). Harm reduction, treatment, and prevention—essential pillars to Canada’s response to the drug poisoning crisis. Canadian Journal of Public Health, 116(4), 554-557. doi:https://doi.org/10.17269/s41997-025-01029-1 
-https://www.islandhealth.ca/news/news-releases/permanent-inhalation-service-opens-within-harbour-supervised-consumption-site 
-https://pub-victoria.escribemeetings.com/filestream.ashx?DocumentId=104788 
-https://www.islandhealth.ca/news/news-releases/pandora-avenue-supervised-consumption-site-officially-named-harbour 
-https://victoriabuzz.com/2026/07/victoria-councillors-attempt-to-shut-down-supervised-consumption-site-defeated/

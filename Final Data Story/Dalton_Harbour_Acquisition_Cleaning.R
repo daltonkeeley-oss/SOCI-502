@@ -138,11 +138,11 @@ harbour_data_improve        <- make_unique(harbour_data_improve, "improve")
 # Again, this is another test to ensure that each column has the same number of rows and stops and errors if not. It's using a loop to go through all datasets, rather than doing this individually for each of the 10. It returns the row and column count for each one. Then, the second chunk removes duplicates (assuming each sheet has 212 rows as planned), and then the ! = 1 asks if something is not equal to 1. Basically, if the row count is all 212, there will be one unique row value, thus a length of 1. If they are unequal, the value will not equal 1 and will trigger the error in the curly bracket that stops the script and lists the count of each sheet. 
 
 
-# Loop that returns the colum and row count for each sheet
+# Loop that returns the column and row count for each sheet. "Lapply" tells R to run the function on each of the ten sheets, and sapply simplifies the output into a plain vector (the number of rows).
 dims <- lapply(sheets, dim)
 row_counts <- sapply(dims, function(d) d[1])
 
-# Removes duplicates and ensures that the row count is the same and errors if not
+# Removes duplicates and ensures that the row count is the same and errors if not.
 if (length(unique(row_counts)) != 1) {
   stop("Row counts differ: ",
        paste(names(row_counts), row_counts, sep = "=", collapse = ", "))
@@ -184,13 +184,13 @@ nrow(harbour_data_gender)
 nrow(harbourtemp1)
 
 
-# When I was reading this in the first time (this is future me), I had an error here with different row counts. So, I deduced that it must be a merging error. So, I ran this next chunk to see what columns it was merging on. 
+# I had an error here with different row counts here. So, to check if it is a merging error, this next chunk will see what columns it is merging on. 
 
 
 intersect(names(harbourtemp1), names(harbour_data_race))
 
 
-# It read "Other" and "Participant" so I knew that it was merging on Other too, which is why I'm getting weird row selections. This next chunk specifies to R that I want it only to merge on PARTICIPANT, and then checks the number of rows. 
+# It reads "Other" and "Participant" so I know that it was merging on Other too, which is why I'm getting weird row selections. This next chunk specifies to R that I want it only to merge on PARTICIPANT, and then checks the number of rows. 
 
 
 harbourtemp2 <- merge(harbourtemp1, harbour_data_race, by = "PARTICIPANT", all = TRUE)
@@ -280,20 +280,9 @@ stopifnot("Row counts don't match across sheets" = length(unique(row_counts)) ==
 harbourdatafinalmerged <- harbourtemp9
 
 
-# Now, I'm checking the final data file. 
-
-
-head(harbourdatafinalmerged)
-
-
-# It needs to be made into a data frame. 
-
+# Now, I'm checking the final data. Before I can do this it must be made into a data frame.
 
 my_df <- as.data.frame(harbourdatafinalmerged)
-
-
-# Let's check it out. 
-
 
 head(harbourdatafinalmerged)
 
@@ -303,26 +292,24 @@ head(harbourdatafinalmerged)
 
 file_list <- list(harbour_data_basic, harbour_data_gender, harbour_data_race, harbour_data_transportation, harbour_data_motivations, harbour_data_drugsinjected, harbour_data_inhaled7days, harbour_data_druglifetime, harbour_data_harbourhelped, harbour_data_improve)
 
-# Join on the column Participant 
+
 merged_data <- file_list |>
   reduce(full_join, by = "PARTICIPANT")
 
-
-
+# Now, let's see it.
 merged_data
 
-
-
+# The following lines will rename the data frame and remove the temporary "merged1" version.
 harbourdatafinalmerged1 <- merged_data
 harbourdatafinal <- harbourdatafinalmerged1
 rm(harbourdatafinalmerged1)
 
+# Here is the complete data frame.
 harbourdatafinal
 
 
 # Cleaning and Testing
 # Here is the first of a few chunks of renaming.  
-
 
 harbourdatafinal |> rename(
   Have_injected_CrystalMeth = "Crystal Meth_drugsinjected",
@@ -370,7 +357,6 @@ dims[["final"]]
 
 
 # This is another loop that prints the row counts for each of the sheets and stops if they don't match. 
-
 
 #| output: true
 row_counts <- sapply(dims, function(d) d[1])
@@ -445,7 +431,6 @@ new_names <- c(
   "Improve_Smoking_Facilities", "Improve_Hours", "Improve_Privacy",
   "Improve_Checkin", "Improve_Treatment_Help", "Improve_Other"
 )
-
 
 
 # The following chunk tests that no columns got dropped and checks for duplicated names. I'm then renaming it and then dropping the blank columns. 
@@ -549,7 +534,6 @@ harbourdatafinaltrimmed$Sleep_Last_Night <- factor(
 )
  
 
-  
 table(harbourdatafinaltrimmed$Sleep_Last_Night, useNA = "ifany")
 is.character(harbourdatafinaltrimmed$Sleep_Last_Night)
  
@@ -622,11 +606,11 @@ harbourdatafinaltrimmedtest <- harbourdatafinaltrimmed %>%
     Time_Category = factor(
       Time_Category,
       levels = c(
+        "~5 minutes",
         "15 mins or less",
         "16 to 30 mins",
         "31 to 60 mins",
-        "Over 60 mins",
-        "~5 mins"
+        "Over 60 mins"
       )
     )
   ) |>
@@ -642,7 +626,7 @@ table(harbourdatafinaltrimmedtest$Time_Category, useNA = "ifany")
 harbourdatafinaltrimmedtest
  
 
-# I definitely could not write that code on my own but I can somewhat understand it, at least. I decided to change the minutes type to "~5 mins" because I didn't want it to be lost or "unspecified" as AI suggested. 
+# I definitely could not write that code on my own but I can understand it, at least. I decided to change the minutes type to "~5 mins" because I didn't want it to be lost or "unspecified" as AI suggested. 
 
 # I have two time at Harbour columns from my cleaning before, lets fix that. 
 
@@ -651,9 +635,9 @@ harbourdatafinaltrimmedtest <- harbourdatafinaltrimmedtest |>
   rename(Time_Spent_At_Harbour = Time_Category)
 
 # Verify the new column name
+
 table(harbourdatafinaltrimmedtest$Time_Spent_At_Harbour, useNA = "ifany")
 
- 
 
 # Next, using supplies at The Harbour will be the same method as the frequency one. Lets see if I can write it myself. 
 
@@ -668,7 +652,6 @@ harbourdatafinaltrimmedtest$Supplies_Harbour <- factor(
   ordered = TRUE
 )
  
-
   
 table(harbourdatafinaltrimmedtest$Supplies_Harbour, useNA = "ifany")
 
@@ -704,7 +687,7 @@ harbourdatafinaltrimmed |>
   head()
  
 
-# This is my dataset before I made the three variables into factors. I'll rename this as such, so my envrionment isn't as confusing with so many versions. Let's rename the one above, too, and remove the old ones. 
+# This is my dataset before I made the three variables into factors. I'll rename this as such, so my environment isn't as confusing with so many versions. Let's rename the one above, too, and remove the old ones. 
 
   
 # Cleaning things up by renaming and removing variables 
