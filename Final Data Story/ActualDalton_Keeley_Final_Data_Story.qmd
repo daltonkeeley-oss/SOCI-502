@@ -85,7 +85,8 @@ source("Dalton_Keeley_Harbour_Acquisition_Cleaning.R")
 ```
 
 ```{r}
-
+getwd()
+list.files()
 ```
 
 ```{r}
