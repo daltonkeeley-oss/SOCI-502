@@ -632,11 +632,11 @@ harbourdatafinaltrimmedtest
 
   
 harbourdatafinaltrimmedtest <- harbourdatafinaltrimmedtest |>
-  rename(Time_Spent_At_Harbour = Time_Category)
+  rename(Travel_To_Harbour = Time_Category)
 
 # Verify the new column name
 
-table(harbourdatafinaltrimmedtest$Time_Spent_At_Harbour, useNA = "ifany")
+table(harbourdatafinaltrimmedtest$Travel_To_Harbour, useNA = "ifany")
 
 
 # Next, using supplies at The Harbour will be the same method as the frequency one. Lets see if I can write it myself. 
@@ -699,7 +699,6 @@ rm(harbourdatafinalmerged)
 rm(harbourdatafinaltrimmed)
 
  
-
   
 harbourdataog <- harbourdatafinalog
 
@@ -771,7 +770,6 @@ harbourdatafinalized |>
   
 # Changing the necessary variables into factors
 harbourdatafinalized <- harbourdatafinalized |>
-  select(-Time_To_Harbour) |>
   mutate(
     Sex = factor(Sex),
     Time_Of_Day_Harbour = factor(Time_Of_Day_Harbour),
@@ -834,7 +832,7 @@ get_dupes(harbourdatafinalized)
 
 ### Compiling the Motivation Column Into Categories
 
-# When I look at my summary, I can't help but be bothered by all the columns for race, transport, etc. But, I can't use pivot_longer because they're multiselect variables. I have been struggling to find a successful way to merge these but I have decided to group the motivations one based on alike types (Substances, Harm Reduction and Health Services, Basic Needs and Safety, and Social, Access and other) because it is relevant to my research question. 
+# When I look at my summary, I can't help but be bothered by all the columns for race, transport, etc. But, I can't use pivot_longer because they're multiselect variables. I have been struggling to find a successful way to merge these but I have decided to group the motivations one based on alike types (Substances, Harm Reduction and Health Services, Basic Needs and Safety, and Social, Access and other) because it is relevant to my research question. It is important to note that these responses come from a question that asked "Why do you come to The Harbour? Check all that apply." 
 
   
 harbourdatafinalized_themes <- harbourdatafinalized %>%
@@ -845,12 +843,12 @@ harbourdatafinalized_themes <- harbourdatafinalized %>%
     
     # Group 1: Substance Use & Acquisition
     Motive_Substance = ifelse(!answered_any, NA_real_, as.numeric(
-      rowSums(pick("Motiv_Inject", "Motiv_Smoke_Inhale", "Motiv_Get_Substances", "Motiv_Access_Dealer"), na.rm = TRUE) > 0
+      rowSums(pick("Motiv_Inject", "Motiv_Smoke_Inhale", "Motiv_Get_Substances", "Motiv_Access_Dealer", "Motiv_Drug_Check", "Motiv_OD_Prevention"), na.rm = TRUE) > 0
     )),
     
     # Group 2: Harm Reduction & Health Services
     Motive_Health_HR = ifelse(!answered_any, NA_real_, as.numeric(
-      rowSums(pick("Motiv_Drug_Check", "Motiv_OD_Prevention", "Motiv_Clean_Supplies", "Motiv_Counselling", "Motiv_Street_Nurse"), na.rm = TRUE) > 0
+      rowSums(pick("Motiv_Clean_Supplies", "Motiv_Counselling", "Motiv_Street_Nurse"), na.rm = TRUE) > 0
     )),
     
     # Group 3: Basic Needs & Safety
@@ -864,6 +862,8 @@ harbourdatafinalized_themes <- harbourdatafinalized %>%
     ))
   ) %>%
   select(-answered_any, -starts_with("Motiv_"))
+
+grep("OD|Prevent|Overdose", names(harbourdatafinalized), value = TRUE)
 
 harbourdatafinalized_themes
  

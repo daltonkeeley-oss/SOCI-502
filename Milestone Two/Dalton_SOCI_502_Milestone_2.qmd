@@ -38,7 +38,7 @@ library(here)
 
 ```{r}
 # Downloads the Excel file from GitHub once, then read every sheet from the local temp copy
-xlsx_url  <- "https://raw.githubusercontent.com/daltonkeeley-oss/SOCI-502/main/Data/SUS_Harbour_DATA_TEMPLATE.xlsx"
+xlsx_url <- "https://raw.githubusercontent.com/daltonkeeley-oss/SOCI-502/main/Final%20Data%20Story/Data/SUS_Harbour_DATA_TEMPLATE.xlsx"
 xlsx_path <- tempfile(fileext = ".xlsx")
 download.file(xlsx_url, destfile = xlsx_path, mode = "wb")
 ```
@@ -903,12 +903,6 @@ harbourdatafinalized_themes
 ```
 
 Now, harbourdatafinalized_themes is the data frame that will allow me to graph these relationships! Let's try. 
-
-```{r}
-saveRDS(harbourdatafinalized,        here("Data", "harbour_clean.rds"))
-saveRDS(harbourdatafinalized_themes, here("Data", "harbour_clean_themes.rds"))
-```
-
 
 ## Graphing 
 
