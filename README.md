@@ -1,6 +1,6 @@
 # SOCI-502
 
-## This is my SOCI 502 repository! 
+### This is my SOCI 502 repository! 
 
 # File Structure 
 
