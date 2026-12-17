@@ -406,15 +406,20 @@ upset(
 The limitations to this project all lie in the data itself. Three central faults
 of it stand out: small sample size, high amount of NA values and poor measurement.
 While I must take some credit for these limits, as I have worked on the project 
-since the conception of the first survey draft, when you know better, you do better. 
-I have learned since then that survey data is most effective for true quantitative
-analysis when it has many respondents (upwards of 500 at the least), and that 
-collecting survey data is challenging in many ways. The biggest challenge faced 
-on The Harbour project is the impossibility of achieving a 100%, or even 50%, 
-response rate on every question. The final lesson I learned throughout the process 
-of analyzing this data is that surveys are best designed in ways that lend to 
-analysis. For example, the travel time to The Harbour variable design limits 
-analysis because it was designed using bands instead of numerically. 
+since the conception of the first survey draft, but when you know better, 
+you do better. I have learned since then that survey data is most effective for 
+true quantitative analysis when it has many respondents (upwards of 500 at the 
+least), and that collecting survey data is challenging in many ways. The biggest 
+challenge faced on The Harbour project is the impossibility of achieving a 100%,
+or even 50%, response rate on every question. The final lesson I learned throughout
+the process of analyzing this data is that surveys are best designed in ways that 
+lend to analysis. For example, the travel time to The Harbour variable design 
+limits analysis because it was designed using bands instead of numerically. 
+
+All things considered, hindsight is a wonderful thing, and I am grateful to be 
+learning. The Harbour dataset, this survey and the qualitative findings included, 
+reached a lot of folks gave voice to many and has had lasting impacts on the 
+community at the site and surrounding it. 
 
 
 
