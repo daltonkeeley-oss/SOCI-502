@@ -174,7 +174,7 @@ dims[["temp2"]] <- dim(harbourtemp2)
 dims[["temp2"]]
 
 
-# Let's check whether the all have the same number of rows. 
+# Let's check whether they all have the same number of rows. 
 
 
 nrow(harbour_data_basic)
@@ -364,7 +364,7 @@ row_counts
 stopifnot("Row counts don't match across sheets" = length(unique(row_counts)) == 1)
 
 
-# This big chunk renames the columns to all be more uniform. 
+# This big chunk renames the columns to all be more uniform. I want to do this for my own and readers' readability. 
 
 
 new_names <- c(
@@ -457,7 +457,7 @@ harbourdatafinal
 
 # Beginning EDA 
 
-# To get a quick sense of my data, I'll run the head() and tail() functions, then a random selection. 
+# To get a quick sense of my data, I'll run the head() and tail() functions, which bring up the first and last six rows respectively, then a random selection. 
 
  
 harbourdatafinal |> 
@@ -471,11 +471,11 @@ harbourdatafinal |>
 harbourdatafinal |> 
   slice_sample (n = 6)
  
-# The first thing that is clear to me in doing this is the number of NR ("non-response") values my dataset has. The most important thing about doing this EDA will be for me to decide how to work around those missing values. I will return to this. 
+# The first thing that is clear to me in doing this is the number of NR ("non-response") values my dataset has. The most important thing about doing this EDA will be for me to decide how to work around those missing values. 
 
 ### Removing Columns 
 
-# The first thing I am going to do in order to make things easier for myself (I realize I had previously been over complicating this) is to remove a bunch of the columns. I have made these selections based on data that are not explicitly needed to answer my research question or act as control variables. 
+# The first thing I am going to do in order to make things easier (I realize I had previously been over complicating this) is to remove a bunch of the columns. I have made these selections based on data that are not explicitly needed to answer my research question or act as control variables. 
 
   
 # Removing all of these variables 
@@ -512,9 +512,9 @@ harbourdatafinaltrimmed
 
 ### Creating Vectors 
 
-# The next step in my cleaning/EDA I am going to make the categorical variables into factors.
-# First is slept last night. The "is.ordered" lines are a test that check to make sure a variable is a character variable because it is nominal. 
+# The next step in my cleaning/EDA I am going to make the categorical variables into factors. This will ensure that R is not reading a nominal variable as a numerical one, for example. It is important so that the data is being correctly interpreted by both the computer, myself and readers. 
 
+# First is slept last night. The "is.factor" lines are a test that check to make sure a variable has in fact been converted into a factor variable. 
   
 # Turning Sleep Last Night into a factor
 harbourdatafinaltrimmed$Sleep_Last_Night <- factor(
@@ -533,7 +533,7 @@ harbourdatafinaltrimmed$Sleep_Last_Night <- factor(
  
 
 table(harbourdatafinaltrimmed$Sleep_Last_Night, useNA = "ifany")
-is.character(harbourdatafinaltrimmed$Sleep_Last_Night)
+is.factor(harbourdatafinaltrimmed$Sleep_Last_Night)
  
 
 # Next is frequency of visits to The Harbour. 
@@ -546,8 +546,7 @@ harbourdatafinaltrimmed$Freq_Harbour <- factor(
   ordered = TRUE
 )
  
-
-  
+# "is.ordered" checks to ensure that this ordinal variable was changed to be an ordered factor. 
 table(harbourdatafinaltrimmed$Freq_Harbour, useNA = "ifany")
 is.ordered(harbourdatafinaltrimmed$Freq_Harbour)
  
@@ -557,8 +556,8 @@ is.ordered(harbourdatafinaltrimmed$Freq_Harbour)
 table(harbourdatafinaltrimmed$Time_To_Harbour, useNA = "ifany")
  
 
-# Here is a big code chunk that AI wrote for me. Let's see what it does.... It starts by cleaning the raw data of time to Harbour, then groups them into six groups, including NA. Then, it creates the factor, removes the clean_raw column and brings up a table with the count for each new category.  
-
+# Here is a big code chunk that AI wrote. It starts by cleaning the raw data of time to Harbour, then groups them into six groups, including NA. Then, it creates the factor, removes the clean_raw column and brings up a table with the count for each new category.  
+# I definitely could not write that code on my own but I can understand it, at least. I decided to change the minutes type to "~5 mins" because I didn't want it to be lost or "unspecified" as AI suggested. 
   
 harbourdatafinaltrimmedtest <- harbourdatafinaltrimmed %>%
   mutate(
@@ -616,15 +615,12 @@ harbourdatafinaltrimmedtest <- harbourdatafinaltrimmed %>%
 
 table(harbourdatafinaltrimmedtest$Time_Category, useNA = "ifany")
 
- 
 
 # This looks as expected. Let's bring up the dataset to make sure the category is there. 
 
   
 harbourdatafinaltrimmedtest
  
-
-# I definitely could not write that code on my own but I can understand it, at least. I decided to change the minutes type to "~5 mins" because I didn't want it to be lost or "unspecified" as AI suggested. 
 
 # I have two time at Harbour columns from my cleaning before, lets fix that. 
 
@@ -641,7 +637,6 @@ table(harbourdatafinaltrimmedtest$Travel_To_Harbour, useNA = "ifany")
 
 # The harbourdatafinaltrimmedtest (I will change this name later) accidentally ended up overriding the df. This should fix it. I had to rerun the chunk above where I named it and delete the one that broke it and then it worked. 
 
-  
 # Turning Using Supplies into a factor
 harbourdatafinaltrimmedtest$Supplies_Harbour <- factor(
   harbourdatafinaltrimmedtest$Supplies_Harbour,
