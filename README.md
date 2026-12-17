@@ -16,7 +16,7 @@
 
 # Data 
 
-The data file can be accessed within the Final Data Story folder. This data 
+The excel data file can be accessed within the Final Data Story folder. This data 
 originates from a UVic sociology affiliated study on the safe consumption site in
 downtown Victoria B.C., The Harbour. It was collected through a survey administered 
 to users of the site, using paper surveys, in Spring 2026. Following the completion
