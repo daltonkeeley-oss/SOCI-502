@@ -2,7 +2,7 @@
 
 # Retrieving the Data
 
-# Loading Packages and Setting Up
+## Loading Packages and Setting Up
 
 suppressPackageStartupMessages({
   # install.packages("readxl")
@@ -29,7 +29,7 @@ suppressPackageStartupMessages({
 })
 
 
-# Download the Excel file from GitHub, then read every sheet from the temp copy.
+## Downloading the Excel file from GitHub, then reading in every sheet from the temp copy.
 
 url <- "https://raw.githubusercontent.com/daltonkeeley-oss/SOCI-502/main/Final%20Data%20Story/Data/SUS_Harbour_DATA_TEMPLATE.xlsx"
 harbour_file <- tempfile(fileext = ".xlsx")
@@ -37,9 +37,7 @@ download.file(url, harbour_file, mode = "wb")
 
 dims <- list()
 
-# Reading In the Excel File 
 # In order to read this data into R Studio, it was necessary to read in each sheet from the excel file where the data was originally entered following collection. To do this, each sheet containing one question's responses have to be loaded in individually. Therefore, the following ten lines of code show this. The "dims" lines show the total row and column counts for each sheet.
-
 
 harbour_data_basic <- read_excel(harbour_file, sheet = "Data (basic)")
 dims[["1_basic"]] <- dim(harbour_data_basic)
@@ -95,7 +93,7 @@ dims[["10_improve"]] <- dim(harbour_data_improve)
 dims[["10_improve"]]
 
 
-# The following chunk will make sure that all sheets have the same number of rows (212 participants), and will give an error message if not. It uses a loop to rename the sheets and label them. I did not write this myself, but I understand it! I will get there, I am determined! The first section is creating a list of each sheet from all the ten different data files and giving them a basic name. The second chunk is a loop that runs through all ten sheets and pulls every name (except for Participant, because it's merging on that). The "unlist" makes them all into one bigger vector with all the names. Then, the unique pulls out duplicated names and dup_names is telling R to list any it finds. The third chunk creates a function that targets only duplicated names and gives them the label assigned in the sheets chunk. So, if there are two "Other" columns, this makes them into "Other_Race" and "Other_Gender." The last chunk is then applying this function to each sheet/dataset. 
+# The following chunk will make sure that all sheets have the same number of rows (212 participants), and will give an error message if not. It uses a loop to rename the sheets and label them. I did not write this myself, but I understand it! The first section is creating a list of each sheet from all the ten different data files and giving them a basic name. The second chunk is a loop that runs through all ten sheets and pulls every name (except for Participant, because it's merging on that). The "unlist" makes them all into one bigger vector with all the names. Then, the unique pulls out duplicated names and dup_names is telling R to list any it finds. The third chunk creates a function that targets only duplicated names and gives them the label assigned in the sheets chunk. So, if there are two "Other" columns, this makes them into "Other_Race" and "Other_Gender." The last chunk is then applying this function to each sheet/dataset. 
 
 
 # Creating sheets of each section
