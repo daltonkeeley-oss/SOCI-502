@@ -3,9 +3,7 @@ title: "More Than a Safe Consumption Site: Non-Consumption at The Harbour"
 subtitle: "SOCI 502 The Final Data Story"
 author: Keeley Dalton
 date: December 17, 2026
-format:
-  pdf:
-    keep-tex: true
+format: pdf 
 bibliography: FDSbibliography.bib
 nocite: |
   @*
