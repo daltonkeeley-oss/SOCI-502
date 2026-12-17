@@ -14,6 +14,7 @@
 | README.md |This file! | NA |
 | SOCI-502.Rproj | The SOCI 502 R project | NA |
 
+For the Final Data Story, please refer to the Final Data Story folder, specifically the "Final_Dalton_Keeley_Final_Data_Story.qmd" file. 
 # Data 
 
 The excel data file can be accessed within the Final Data Story folder. This data 
