@@ -1,78 +1,39 @@
 ---
-title: "More Than a Safe Consumption Site: The Harbour as a Third Place"
+title: "More Than a Safe Consumption Site: Non-Consumption at The Harbour"
 subtitle: "SOCI 502 The Final Data Story"
-format: pdf
+author: Keeley Dalton
+date: December 17, 2026
+format:
+  pdf:
+    keep-tex: true
 bibliography: FDSbibliography.bib
+nocite: |
+  @*
 ---
+
 # Introduction
+The lives of substance users in downtown Victoria, British Columbia have never before been more public. A reporter came out of retirement to cover what “Life on Pandora” Avenue is like, Victoria’s hub for services accessed by substance users and unhoused folks. A local doctor has amassed over 165K followers on Instagram for her organizing against the toxic drug crisis and how aggressively it continues to hit the city.
 
-The lives of substance users in downtown Victoria, British Columbia have never 
-before been more public. A reporter came out of retirement to cover what 
-“Life on Pandora” Avenue is like, Victoria’s hub for services accessed by 
-substance users and unhoused folks. A local doctor has amassed over 165 thousand
-followers on Instagram for her organizing against the toxic drug crisis and how 
-aggressively it continues to hit the city.  
+In 2025, there were 1826 deaths in B.C. caused by unregulated drugs, and the Greater Victoria Area accounted for 7% of them [@bccoroners2026]. These deaths were caused by the toxic drug supply, a crisis affecting all of Canada and most harshly, major urban centers like Vancouver and Victoria, B.C.
 
-In 2025, there were 1826 deaths in B.C. caused by unregulated drugs, and the 
-Greater Victoria Area accounted for 7% of them (@bccoroners2026). These deaths 
-were caused by the toxic drug supply, a crisis affecting all of Canada and most 
-harshly, major urban centers like Vancouver and Victoria, B.C.
-
-Pandora Avenue is home to The Harbour, Victoria’s supervised drug consumption 
-site. The site opened in the summer of 2018 before expanding to include North 
-America’s first indoor inhalation site of its size in December 2023 
-(@victoria2025council; @islandhealth2018harbour; @islandhealth2023inhalation). 
-The Harbour is run by Island Health of the B.C. Health Authority, in collaboration 
-with SOLID Outreach, a peer-run harm reduction organization. The facility was 
-opened under a federal exemption that permits the use of illicit substances on 
-site, anexemption set to expire in June 2027 (@blandy2026councillor). Rates of 
-unhousedness, substance use and mental health disorders hits both local news 
-outlets and coffeeshop conversations every week in Greater Victoria. Pandora 
-Avenue has been deemed by many as an unsafe place to walk, live or own a business.
-Now, more than ever, research is paramount to better understanding services like 
-The Harbour. 
+Pandora Avenue is home to The Harbour, Victoria’s supervised drug consumption site. The site opened in 2018 before expanding to include North America’s first indoor inhalation site of its size in December 2023 [@victoria2025council; @islandhealth2018harbour; @islandhealth2023inhalation]. The Harbour is run by Island Health of the B.C. Health Authority, in collaboration with SOLID Outreach, a peer-run harm reduction organization. The facility was opened under a federal exemption that permits the use of illicit substances on site, an exemption set to expire in June 2027 [@blandy2026councillor]. Rates of unhousedness, substance use and mental health disorders hit both local news outlets and coffee shop conversations every week in Greater Victoria. Pandora Avenue has been deemed by many as an unsafe place to walk, live or own a business. Now, more than ever, research is paramount to supporting The Harbour. 
 
 # The Data 
+Beginning in May 2025, Dr. Michael Ma (UVic) and his co-investigator, Dr. Dean Slonowsky (VIU) have been studying The Harbour, and I have been lucky enough to be one of their research assistants. The data I chose to analyze for my data story comes from a survey our team conducted of 212 users of The Harbour this past spring over the course of two days [@citeharbourdata]. The survey included various single-answer, multiselect and write-in questions. As the project is reaching its final stages and the academic paper will be written in 2027, various conclusions have been made from our findings, all of which are academically and practically interesting. After presenting to multiple community organizations, however, one of main takeaways from audience members has consistently been some version of the following question: "This is all well and good, but why are we supporting illicit drug use?" My response, time and time again, has been: "The Harbour is so much more than that." I wanted to use this project as an opportunity to showcase the various reasons people access the site by using our quantitative data to ask whether The Harbour is indeed about more than drug use. 
 
-Beginning in May 2025, Dr. Michael Ma of the University of Victoria and his 
-co-investigator, Dr. Dean Slonowsky of the University of Vancouver Island, 
-have been studying The Harbour, and I have been lucky enough to be one of their 
-research assistants. The data I have chosen to analyze for my data story comes 
-from a survey our team conducted of 212 users of The Harbour this past spring 
-over the course of two days (@citeharbourdata). The survey included various 
-single-answer, multiselect and write-in questions. As the project is reaching 
-its final stages and the academic paper will be written in 2027, various 
-conclusions have been made from our findings, all of which are academically and
-practically interesting. After presenting to multiple community organizations, 
-however, one of main takeaways from audience members has consistently been some 
-version of the following question: "This is all well and good, but why are we 
-supporting illicit drug use?" My response, time and time again, has been: 
-"The Harbour is so much more than that." I wanted to use this project as an 
-opportunity to showcase the various reasons people access the site and test my 
-intuition and our qualitative interview findings and use our quantitative data 
-to ask whether The Harbour is indeed about more than drug use. 
+## Limitations to Consider
+The population represented are people who were physically inside, outside or nearby to The Harbour on the days of surveying. The group consists of a majority of drug users, given the nature of the location and the frequency of drug use on Pandora Avenue. As this survey was administered using convenience sampling of this kind, those who were not at the site at the time of collection are excluded from the sample. The generalizability of the data is unclear as surveying a primarily unhoused population is challenging. There is no way, at this stage, to know whether our data encompasses the average user of The Harbour or not, but it certainly represents many of them. 
+
+The biggest limitations to this project lie in the data itself. Three central faults stand out: small sample size, large amount of NA values and difficult-to-analyze measurement. While I must take some credit for these limits, as I have worked on the project since the conception of the first survey draft, but when you know better, you do better. I have learned since then that survey data is most effective for true quantitative analysis when it has many respondents (upwards of 500 at the least), and that collecting survey data is challenging in many ways. The biggest challenge faced on The Harbour project is the impossibility of achieving a 100%, or even 50%, response rate on every question. It was not possible to personally administer over 200 paper surveys beyond verbally requesting people to respond to all questions, and thus participants skipped questions at their own will. The final lesson I learned throughout the process of analyzing this data is that surveys are best designed in ways that lend to analysis. For example, the travel time to The Harbour variable design limits analysis because it was designed using bands instead of numerically. 
+
 
 ## Research Question
-How is the time members spend at The Harbour associated with participation 
-in non-consumption activities, and does this association vary with travel 
-time to the site? 
+How is the time members spend at The Harbour associated with participation in non-consumption activities, and does this association vary with travel time to the site? 
 
-Prior to beginning this project, it was determined that the research question 
-will be considered answered by comparing the time participants spend at the site 
-between those who report one or more non-consumption related reasons for visiting
-the site and those who report only consumption related reasons. Medians and 
-percentage distributions will be used to compare these groups, and then again 
-using short, medium and long travel time groups. If those who report 
-non-consumption related activities have a consistently higher median, this will 
-be considered a positive association between non-consumption activities and time 
-spent at the site. The same goes for travel time: if a difference between travel 
-groups is notably larger or smaller in relationship to time spent for 
-non-consumption related activities than consumption related ones, travel time will 
-be shown to cause variation. In either case, if medians are similar or the same,
-no association will be able to be interpreted. 
+Prior to beginning this project, it was determined that the research question would be considered answered by comparing the time participants spend at the site between those who report one or more non-consumption related reasons for visiting
+the site and those who report only consumption related reasons. Medians and percentage distributions will be used to compare these groups, and then again using short, medium and long travel time groups. If those who report non-consumption related activities have a consistently higher median (by at least one time category), this will be considered a positive association between non-consumption activities and time spent at the site. The same goes for travel time: if a difference between travel groups is notably larger or smaller in relationship to time spent for non-consumption related activities than consumption related ones, travel time will be shown to cause variation. In either case, if medians are very similar or the same, no association will be able to be interpreted. 
 
 ## Workflow Setup
-
 ```{r message=FALSE, warning=FALSE}
 library(ggplot2)
 library(dplyr)
@@ -81,15 +42,9 @@ library(patchwork)
 ```
 
 ## Accessing The File 
-
-Following the administration of the paper surveys, my colleagues and I inputted 
-the responses into an excel file. In hindsight, the formatting of the excel file 
-is not conducive to quantitative analysis of this kind. Therefore, each sheet of 
-the xlsx file had to be read in separately and various tests were ran to ensure 
-that the sheets were merging properly and all 212 participants were included. 
-The following code chunk accesses the excel file from Github, reads the data in,
-cleans it, conducts some exploratory data analysis (EDA) and includes the data 
-frame's final form "harbourdatafinalized_themes": [here](https://github.com/daltonkeeley-oss/SOCI-502/blob/main/Final%20Data%20Story/Dalton_Harbour_Acquisition_Cleaning.R).
+Following the administration of the paper surveys, my colleagues and I inputted the responses into an excel file. In hindsight, the formatting of the excel file is not conducive to quantitative analysis of this kind. Therefore, each sheet of 
+the xlsx file had to be read in separately and various tests were ran to ensure that the sheets were merging properly and all 212 participants were included. The following code chunk accesses the excel file from Github, reads the data in,
+cleans it, conducts some exploratory data analysis (EDA) and includes the data frame's final form "harbourdatafinalized_themes": [here](https://github.com/daltonkeeley-oss/SOCI-502/blob/main/Final%20Data%20Story/Dalton_Harbour_Acquisition_Cleaning.R).
 
 ```{r}
 #| include: false
@@ -103,58 +58,36 @@ head(harbourdatafinalized_themes)
 ```
 
 # Data Acquisition and Cleaning 
+The EDA process was included in the .R file above, "Dalton_Harbour_Acquisition_Cleaning.R", because this data set was difficult to clean and the EDA process led to the need for further cleaning. The most important cleaning and testing decisions included: dim checks, duplicate checks and handling non-responses. 
 
-The EDA process was included in the .R file above, 
-"Dalton_Harbour_Acquisition_Cleaning.R", because this data set was difficult to 
-clean and the EDA process led to the discovery of the need for further cleaning.
-The most important cleaning and testing decisions included: dim checks, duplicate 
-checks and handling non-responses. 
+The process began with a long series of reading in each excel sheet [@readxl], which was necessary based on the formatting of the document. Various dim checks, which produce the row and column count for each sheet, were used throughout this process in order to ensure that the merging was not excluding any of the 212 respondents. During the reading in process, additional tests were run to check for duplicate names in the data, which where then changed to be made distinguishable and to indicate to R that they should not be excluded. Please see the comments in the acquisition and cleaning file for further information about testing and cleaning decisions [here](https://github.com/daltonkeeley-oss/SOCI-502/blob/main/Final%20Data%20Story/Dalton_Harbour_Acquisition_Cleaning.R). Fair warning: the cleaning process of this data required some brute force and the document is long and at times repetitive, but I feel it is important to include each step for transparency and reproducibility's sake. Data was cleaned using janitor [@janitor], dplyr [@dplyr], tidyr [@tidyr], purrr [@purrr], lubridate [@lubridate] and arrow [@arrow], in the tidyverse framework [@tidyverse]. Naniar [@naniar] and mice [@mice] were used to explore missing data. Tables and visualizations were made using ggplot2 [@ggplot2], patchwork [@patchwork], ComplexUpset [@complexupset], modelsummary [@modelsummary] and tinytable [@tinytable]. Once all the data was read in properly, multiple chunks of renaming code were used to make the columns more succinct. After big code chunks, row count tests were used to make sure that nothing had been lost. 
 
-The process began with a long series of reading in each excel sheet, which was 
-necessary based on the formatting of that document. Various dim checks, which 
-produce the row and column count for each sheet, were used throughout this process
-in order to ensure that the merging was not excluding any of the 212 respondents.
-During the reading in process, additional tests were run to check for duplicate 
-names in the data, which where then changed to be made distinguishable and to 
-indicate to R that they should not be excluded. The comments in the file provide
-further information about testing and cleaning throughout the reading in and 
-merging process. Once all the data was read in properly, multiple chunks of renaming
-code were used to make the columns more succinct. After big code chunks, row count
-tests were used to make sure that nothing had been lost. After beginning EDA, it 
-became clear that many of the columns were not needed for the current directive. 
-In order for the data frame to properly function, it was then necessary to turn 
-the categorical variables into factors so that R does not read them as numerical 
-variables. Throughout the process of reading in all ten sheets, merging them and 
-cleaning, a number of versions of the data frame were created and a section of 
-code is included to go through these, delete the unnecessary ones and rename the 
-ones worth keeping. The final step in cleaning and conducting EDA on The Harbour 
-data was to group the motivation variables into alike types. I chose to do this
-as it made analysis easier and improves readability. Before moving to analysis, 
-it is important to note that there were many non-response values (NA) in this 
-data set. These were inputted by hand, by myself and my colleagues, to indicate
-blank/unanswered responses on the surveys we administered. Given the vulnerability
-of this population and the challenges of using paper surveys with a large sample, 
-we were unable to ensure that all response categories were filled out. These were
-coded in excel as "NR" and were changed to NA to match R syntax. When graphing, 
-given the limited scope of this analysis, these values were excluded rather than
-imputed. 
+After beginning EDA, it became clear that many of the columns were not needed for the current directive and were removed. In order for the data frame to properly function, it was then necessary to turn the categorical variables into factors so that R does not read them numerically. Throughout the process of reading in all ten sheets, merging and cleaning, a number of versions of the data frame were created and a section of code is included to go through these, delete the unnecessary ones and rename the necessary ones. 
 
+The final step in cleaning and conducting EDA on The Harbour data was to group the motivation variables into alike types. I chose to do this as it made analysis easier and improves readability. This decision did lead to the lose of precise motivations but I felt assured in the choice as my research question was concerned with non-consumption versus consumption motivations, rather than specifics. Before moving to analysis, it is important to note that there were many non-response values (NA) in this data set. These were inputted by hand, by myself and my colleagues, to indicate blank/unanswered responses on the surveys we administered. Given the vulnerability of this population and the challenges of using paper surveys with a large sample, we were unable to ensure that all response categories were filled out. These were coded in excel as "NR" and were changed to NA to match R syntax. When graphing, given the limited scope of this analysis and my limited coding experience, these values were excluded rather than imputed. 
 
 # Analysis 
-
-To answer my research question, I created a two paneled visualization that includes 
-a dumbbell graph depicting the median time at The Harbour by travel time and a 
-stacked bar graph showing the percentage distribution of these groups. 
+To answer my research question, I created a two paneled visualization that includes a dumbbell graph depicting the median time at The Harbour by travel time and a stacked bar graph showing the percentage distribution of these groups. 
 
 ```{r}
+#| results: "hide"
+#| label: fig-harbour
+#| fig-cap: "Time spent at The Harbour by visit motivation, overall and by travel time"
+#| fig-width: 8
+#| fig-height: 9
+#| out-width: "100%"
+#| fig-pos: "H"
+#| echo: false
+
 # =============================================================================
-# The Harbour: time spent on site by visit motivation, overall and by travel time
+# The Harbour: time spent on site by visit motivation, overall and by travel 
+# time
 #
-# Panel A (dumbbell): median time spent, consumption-only vs. any non-consumption
-#                     reason, overall and within short / medium / long travel time.
+# Panel A (dumbbell): median time spent, consumption-only vs. any 
+# non-consumption reason, overall and within short / medium / long travel time.
 #                     The labelled gap is the association; how the gap changes
 #                     across travel groups is the variation by travel time.
-## Panel B (100% stacked bars): percentage of visits in each time-spent category
+# Panel B (100% stacked bars): percentage of visits in each time-spent category
 #                     for the same groups (overall and by travel time), so the
 #                     medians aren't hiding differences in the spread.
 # =============================================================================
@@ -170,7 +103,8 @@ stacked bar graph showing the percentage distribution of these groups.
 #   travel       travel time to site: "Short", "Medium", "Long"
 
 consumption_vars     <- c("Motive_Substance") # Creating a consumption bin
-non_consumption_vars <- c("Motive_Health_HR", "Motive_Basic_Needs", "Motive_Social_Other") # Creating a 
+non_consumption_vars <- c("Motive_Health_HR", "Motive_Basic_Needs", 
+                          "Motive_Social_Other") # Creating a 
 # non-consumption bin.
 
 # Bins for the percentage distribution in Panel B (minutes).
@@ -219,7 +153,8 @@ dat2 <- dat |>
   ) |>
   filter(!is.na(group), !is.na(time_spent)) # Drop NA rows
 
-cat("Visits dropped (no reason or no time recorded):", nrow(dat) - nrow(dat2), "\n")
+cat("Visits dropped (no reason or no time recorded):", nrow(dat) - nrow(dat2), 
+    "\n")
 
 # Stack an "All visits" copy on top of the travel-time rows
 long <- bind_rows(
@@ -227,7 +162,8 @@ long <- bind_rows(
   dat2 |> filter(!is.na(travel)) |> mutate(stratum = paste(travel, "travel"))
 ) |>
   mutate(stratum = factor(stratum,
-                          levels = c("All visits", paste(travel_levels, "travel"))))
+                          levels = c("All visits", paste(travel_levels, 
+                                                         "travel"))))
 
 # ---- 4. SUMMARIES ------------------------------------------------------------
 
@@ -261,10 +197,13 @@ print(med); print(gap); print(dist, n = Inf)
 
 # ---- 5. STYLE ----------------------------------------------------------------
 
-col_group <- setNames(c("#f47230", "#FF69B4"), grp_levels)          # orange / blue
-# Viridis scale (yellow = shortest -> purple = longest): ordered, distinct, colourblind-safe
+col_group <- setNames(c("#f47230", "#FF69B4"), grp_levels)          
+# orange / blue
+# Viridis scale (yellow = shortest -> purple = longest): ordered, distinct,
+# colourblind-safe
 col_bins  <- setNames(c("#FDE725", "#9FDA3A", "#4AC16D", "#1FA187",
-                        "#277F8E", "#365C8D", "#46337E", "#440154"), time_labels)
+                        "#277F8E", "#365C8D", "#46337E", "#440154"), 
+                      time_labels)
 lab_ink   <- setNames(c(rep("#191919", 4), rep("white", 4)), time_labels)
 ink <- "#191919"; ink2 <- "#666666"; grid <- "#e7e7e7"
 
@@ -297,7 +236,8 @@ pA <- ggplot() +
   # n labels: consumption-only below the dot, non-consumption above,
   # so they stay readable when both medians land in the same category
   geom_text(data = med,
-            aes(y = stratum, x = median, label = paste0("n=", n), colour = group,
+            aes(y = stratum, x = median, label = paste0("n=", n), 
+                colour = group,
                 vjust = ifelse(group == grp_levels[1], 2.1, -1.3)),
             size = 2.8, show.legend = FALSE) +
   geom_text(data = gap,
@@ -311,7 +251,9 @@ pA <- ggplot() +
   scale_x_continuous(breaks = 1:8, labels = time_labels,
                      limits = c(0.7, 9.3), expand = expansion(mult = 0)) +
   labs(title = "A. Median time spent at The Harbour",
-       subtitle = "Gap between dots = association; change in the gap across travel groups = variation by travel time",
+       subtitle = "Gap between dots = association; change in the gap across 
+       travel
+       groups = variation by travel time",
        x = "Median time-spent category", y = NULL) +
   base_theme +
   theme(axis.text.x = element_text(size = 8.5))
@@ -326,7 +268,8 @@ pB <- ggplot(dist_plot, aes(x = pct, y = row, fill = time_bin)) +
   geom_col(width = 0.72, colour = "white", linewidth = 0.6) +
   geom_text(aes(label = ifelse(pct >= 7, sprintf("%.0f%%", pct), ""),
                 colour = time_bin),
-            position = position_stack(vjust = 0.5), size = 2.7, show.legend = FALSE) +
+            position = position_stack(vjust = 0.5), size = 2.7, 
+            show.legend = FALSE) +
   facet_grid(stratum ~ ., switch = "y") +
   scale_fill_manual(values = col_bins, breaks = time_labels,
                     guide = guide_legend(nrow = 1)) +
@@ -337,7 +280,8 @@ pB <- ggplot(dist_plot, aes(x = pct, y = row, fill = time_bin)) +
        x = "% of visits in group", y = NULL) +
   base_theme +
   theme(strip.placement = "outside",
-        strip.text.y.left = element_text(angle = 0, hjust = 1, face = "bold", colour = ink),
+        strip.text.y.left = element_text(angle = 0, hjust = 1, face = "bold", 
+                                         colour = ink),
         panel.spacing.y = unit(6, "pt"),
         legend.text = element_text(colour = ink2, size = 8.5),
         legend.key.size = unit(10, "pt"))
@@ -346,43 +290,20 @@ pB <- ggplot(dist_plot, aes(x = pct, y = row, fill = time_bin)) +
 
 fig <- pA / pB + plot_layout(heights = c(1, 1.5))
 
-ggsave("harbour_time_spent_figure.png", fig, width = 9.5, height = 9.5, dpi = 300, bg = "white")
+ggsave("harbour_time_spent_figure.png", fig, width = 9.5, height = 9.5, 
+       dpi = 300, bg = "white")
+
+fig
 ```
 
-```{r}
-fig # This often renders visually wrong/messily in R but the figure that saves 
-    # locally is correct. 
-```
+
 # Interpreting the Graph
+The answer to the research question presented above is that the time participants spend at The Harbour is positively associated with participation in non-consumption activities (including ones related to health, harm reduction, basic needs, and socializing). The graph demonstrates that among respondents, average visits to The Harbour that included at least one non-consumption related motivation had a median time spent on site one category higher than consumption only visitors 
+(31-60 versus 15-30; n = 143 and n = 53). The same pattern is reflected in the percentage distributions shown in the stacked bar graph. 34% of non-consumption related visitors stayed on site for one hour or more compared to 25% of consumption-only visitors. 51% of consumption-only visitors stayed on site for 30 minutes or less, compared to 38% of non-consumption visitors. This pattern held within the group who reported short travel times, where those travelling a short distance to visit the site for one or more non-consumption related reasons stayed longer than those travelling a short distance for only consumption related reasons. 
 
-The answer to the research question presented above is that the time participants 
-spend at The Harbour is positively associated with participation in non-consumption
-activities (including ones related to health, harm reduction, basic needs, 
-and socializing). The graph demonstrates that among respondents, average visits 
-to The Harbour that included at least one non-consumption related motivation had
-a median time spent on site one category higher than consumption only visitors 
-(31-60 versus 15-30; n = 143 and n = 53). The same pattern is reflected in the
-percentage distributions shown in the stacked bar graph. 34% of non-consumption
-related visitors stayed on site for one hour or more compared to 25% of 
-consumption-only visitors. 51% of consumption-only visitors stayed on site for 
-30 minutes or less, compared to 38% of non-consumption visitors. This pattern 
-held within the group who reported short travel times, where those travelling a 
-short distance to visit the site for one or more non-consumption related reasons
-stayed longer than those travelling a short distance for only consumption related 
-reasons. 
+Unfortunately, it was not possible to determine the influence of travel time on this association as there were not enough consumption-only visits in the medium and long categories to determine variation. The absence of these responses, however, can be viewed as support for the positive association between time spent and non-consumption. While the findings may seem commonsensical (doing more means staying longer), they support the notion that The Harbour is a necessary service that provides for community members beyond its mandate of supervised drug consumption. The following code chunk creates a lollipop graph that displays the diverse combinations of reasons for visiting the site, broken down further than consumption versus non-consumption.
 
-Unfortunately, it was not possible to determine the influence of travel time on 
-this association as there were not enough consumption-only visits in the medium 
-and long categories to determine variation. The absence of these responses, 
-however, can be viewed as support for the positive association between time spent
-and non-consumption. While the findings may seem commonsensical (doing more means 
-staying longer), they support the notion that The Harbour is a necessary service 
-that provides for community members beyond its mandate of supervised drug 
-consumption. The following code chunk creates a lollipop graph that displays the
-diverse combinations of reasons for visiting the site, broken down further than 
-consumption versus non-consumption.
-
-```{r}
+```{r, warning= FALSE}
 # 1. Rename columns and drop visitors who selected none of the 4 motivations. 
 upset_data <- harbourdatafinalized_themes %>%
   rename(
@@ -391,9 +312,11 @@ upset_data <- harbourdatafinalized_themes %>%
     `Basic Needs`             = Motive_Basic_Needs,
     `Social / Other`          = Motive_Social_Other
   ) %>%
-  filter(if_any(c(`Substance Use`, `Health / Harm Reduction`, `Basic Needs`, `Social / Other`), ~ . == 1))
+  filter(if_any(c(`Substance Use`, `Health / Harm Reduction`, `Basic Needs`, 
+                  `Social / Other`), ~ . == 1))
 
-motives <- c("Substance Use", "Health / Harm Reduction", "Basic Needs", "Social / Other")
+motives <- c("Substance Use", "Health / Harm Reduction", "Basic Needs", 
+             "Social / Other")
 
 # 2. Make the graph. 
 upset(
@@ -403,7 +326,8 @@ upset(
   min_size = 5,
   width_ratio = 0.25,
   base_annotations = list(
-    'Number of Visits' = intersection_size(fill = "#F8766D", bar_number_threshold = 1) +
+    'Number of Visits' = intersection_size(fill = "#F8766D", 
+                                           bar_number_threshold = 1) +
       ylim(0, 70) +
       labs(title = "Co-Occurring Visit Motivations at Harbour")
   ),
@@ -413,26 +337,20 @@ upset(
 )
 
 ```
-# Limitations and Conclusion
 
-The limitations to this project all lie in the data itself. Three central faults
-stand out: small sample size, large amount of NA values and revisable measurement.
-While I must take some credit for these limits, as I have worked on the project 
-since the conception of the first survey draft, but when you know better, 
-you do better. I have learned since then that survey data is most effective for 
-true quantitative analysis when it has many respondents (upwards of 500 at the 
-least), and that collecting survey data is challenging in many ways. The biggest 
-challenge faced on The Harbour project is the impossibility of achieving a 100%,
-or even 50%, response rate on every question. The final lesson I learned throughout
-the process of analyzing this data is that surveys are best designed in ways that 
-lend to analysis. For example, the travel time to The Harbour variable design 
-limits analysis because it was designed using bands instead of numerically. 
+This graph demonstrates that the largest group of participants indicated that they visit the site for motivations fitting into all four motivation groups (consumption/substance use, health and harm reduction, basic needs and social/other). This graph was chosen to support the above central graph as it further breaks down the 'why' of non-consumption related activities. 
 
-All things considered, hindsight is a wonderful thing, and I am grateful to be 
-learning. The Harbour dataset, this survey and the qualitative findings included, 
-reached a lot of folks, gave voice to many and has had lasting impacts on the 
-community at the site and surrounding it. 
+# Conclusion
+This computational essay examined the relationship between time spent at The Harbour and participant in non-consumption related activities, as well as whether or not this relationship was influenced by travel time to the site. The research question was answered by the finding that the time participants spend at The Harbour is positively associated with participation in non-consumption related activities. Unfortunately, due to the small number of consumption-only respondents who spent medium or long amounts of travel time, it was not possible to examine the influence of travel time on this association. 
+
+These findings provide support for the essence of community and the function of The Harbour as a third place for users that were the central conclusions of the study's qualitative interview data. The project, prior to and following data collection, included substantial amounts of community engagement. This allowed myself and my colleagues the opportunity to get to know users of The Harbour and understand how much they value the site and its contributions to the community. These quantitative findings provide empirical support for what my personal interactions have shown me: The Harbour is indeed more than a safe consumption site. 
+
+While there are definite limitations in the design of this dataset, all things considered, hindsight is a wonderful thing, and I am grateful to be learning. The Harbour dataset, this survey and the qualitative findings included, reached a lot of folks, gave voice to many and has had lasting impacts on the community at the site and surrounding it. Future research, with some amendments, would be well-suited to replicate the methodological choices (interviews and surveys) of this study in order to increase the robustness of data on this population, of which little exists. 
 
 
+
+{{< pagebreak >}}
 
 # References 
+
+
