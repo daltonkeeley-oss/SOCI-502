@@ -57,7 +57,19 @@ How is the time members spend at The Harbour associated with participation
 in non-consumption activities, and does this association vary with travel 
 time to the site? 
 
-Prior to beginning this project, it was determined that the research question will be considered answered by comparing the time participants spend at the site between those who report one or more non-consumption related reasons for visiting the site and those who report only consumption related reasons. Medians and percentage distributions will be used to compare these groups, and then again using short, medium and long travel time groups. If those who report non-consumption related activities have a consistently higher median, this will be considered a positive association between non-consumption activities and time spent at the site. The same goes for travel time: if a difference between travel groups is notably larger or smaller in relationship to time spent for non-consumption related activities than consumption related ones, travel time will be shown to cause variation. In either case, if medians are similar or the same, no association will be able to be interpreted. 
+Prior to beginning this project, it was determined that the research question 
+will be considered answered by comparing the time participants spend at the site 
+between those who report one or more non-consumption related reasons for visiting
+the site and those who report only consumption related reasons. Medians and 
+percentage distributions will be used to compare these groups, and then again 
+using short, medium and long travel time groups. If those who report 
+non-consumption related activities have a consistently higher median, this will 
+be considered a positive association between non-consumption activities and time 
+spent at the site. The same goes for travel time: if a difference between travel 
+groups is notably larger or smaller in relationship to time spent for 
+non-consumption related activities than consumption related ones, travel time will 
+be shown to cause variation. In either case, if medians are similar or the same,
+no association will be able to be interpreted. 
 
 ## Workflow Setup
 
