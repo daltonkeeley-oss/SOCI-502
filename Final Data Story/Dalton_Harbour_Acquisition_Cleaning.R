@@ -683,7 +683,7 @@ harbourdatafinaltrimmed |>
 # This is my dataset before I made the three variables into factors. I'll rename this as such, so my environment isn't as confusing with so many versions. Let's rename the one above, too, and remove the old ones. 
 
   
-# Cleaning things up by renaming and removing variables 
+# Cleaning things up by renaming and removing some old data frames that are no longer needed.  
 harbourdatafinalog <- harbourdatafinalmerged
 
 harbourdatanovector <- harbourdatafinaltrimmed
@@ -826,7 +826,7 @@ get_dupes(harbourdatafinalized)
 ### Compiling the Motivation Column Into Categories
 
 # When I look at my summary, I can't help but be bothered by all the columns for race, transport, etc. But, I can't use pivot_longer because they're multiselect variables. I have been struggling to find a successful way to merge these but I have decided to group the motivations one based on alike types (Substances, Harm Reduction and Health Services, Basic Needs and Safety, and Social, Access and other) because it is relevant to my research question. It is important to note that these responses come from a question that asked "Why do you come to The Harbour? Check all that apply." 
-
+# This decision was made for ease of analysis and readability, but not without acknowledging that it meant losing more specific details in the process.
   
 harbourdatafinalized_themes <- harbourdatafinalized %>%
   mutate(
@@ -861,7 +861,7 @@ grep("OD|Prevent|Overdose", names(harbourdatafinalized), value = TRUE)
 harbourdatafinalized_themes
  
 
-# Now, harbourdatafinalized_themes is the data frame. 
+# Now, harbourdatafinalized_themes is the data frame. I have concluded that this is properly cleaned as it is readable for humans and computers, and the necessary variables to answer my research question are present. I decided, as well, to keep gender, modes of transport and race in for the purpose of possible future research where these variables may be used as controls. 
  
 
 
