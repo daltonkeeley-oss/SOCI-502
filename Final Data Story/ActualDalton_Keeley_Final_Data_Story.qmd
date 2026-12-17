@@ -39,18 +39,18 @@ co-investigator, Dr. Dean Slonowsky of the University of Vancouver Island,
 have been studying The Harbour, and I have been lucky enough to be one of their 
 research assistants. The data I have chosen to analyze for my data story comes 
 from a survey our team conducted of 212 users of The Harbour this past spring 
-over the course of two days (@citeharbourdata). The survey included various single-answer, 
-multiselect and write-in questions. As the project is reaching its final stages 
-and the academic paper will be written in 2027, various conclusions have been 
-made from our findings, all of which are academically and practically interesting. 
-After presenting to multiple community organizations, however, one of main
-takeaways from audience members has consistently been some version of the following 
-question: "This is all well and good, but why are we supporting illicit drug use?" 
-My response, time and time again, has been: "The Harbour is so much more than that." 
-I wanted to use this project as an opportunity to showcase the various reasons 
-people access the site and test my intuition and our qualitative
-interview findings and use our quantitative data to ask whether The Harbour is 
-indeed about more than drug use. 
+over the course of two days (@citeharbourdata). The survey included various 
+single-answer, multiselect and write-in questions. As the project is reaching 
+its final stages and the academic paper will be written in 2027, various 
+conclusions have been made from our findings, all of which are academically and
+practically interesting. After presenting to multiple community organizations, 
+however, one of main takeaways from audience members has consistently been some 
+version of the following question: "This is all well and good, but why are we 
+supporting illicit drug use?" My response, time and time again, has been: 
+"The Harbour is so much more than that." I wanted to use this project as an 
+opportunity to showcase the various reasons people access the site and test my 
+intuition and our qualitative interview findings and use our quantitative data 
+to ask whether The Harbour is indeed about more than drug use. 
 
 ## Research Question
 How is the time members spend at The Harbour associated with participation 
